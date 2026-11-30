@@ -1,8 +1,12 @@
+
+## Libraries -------------
 library(tidyverse)
 library(tuber)
 library(rvest)
 library(httr)
+##----------------------------
 
+# Import data and OG Github code ------------
 raw_data <- read_csv("https://raw.githubusercontent.com/fivethirtyeight/superbowl-ads/main/superbowl-ads.csv")
 
 all_ids <-raw_data$youtube_url %>% 
@@ -118,4 +122,115 @@ write_csv(all_youtube, "youtube.csv")
 
 all_youtube %>% 
   glimpse()
+#------------------------------------------------------------------------------
+
+# Read in Data and continue to clean ---------------
+
+youtube <- read_csv("youtube.csv")
+
+ggplot(youtube, aes(x = year, y = duration_seconds)) + 
+  geom_point() +
+  geom_smooth() +
+  facet_wrap(~ brand)
+
+  ## Count of uses animals
+animals <- youtube %>% 
+  group_by(year) %>% 
+  mutate(animal_count = sum(animals))
+  
+ggplot(animals, aes(x = year, y = animal_count)) + 
+  geom_point() +
+  geom_smooth() 
+
+celebrity <- youtube %>% 
+  group_by(year) %>% 
+  mutate(celeb_count = sum(celebrity))
+
+ggplot(celebrity, aes(x = year, y = celeb_count)) + 
+  geom_point() +
+  geom_smooth() 
+## --------------------------------------------------
+
+
+# General Info paragraph:
+  
+
+# Tab 1: Possibly a map with location of each Superbowl with number of adds of each brand
+
+
+# Tab 2: Changes in stock market of companies used in ads before
+
+
+# Tab 3: linear regressions of ad "themes" and video length over time by category using tabs------
+
+  ## Plot 1: Brand abundance over time 
+  youtube_count <- youtube %>% group_by(brand, year) %>% 
+  mutate("count" = n())
+
+  ggplot(youtube_count, aes(x = year, y = count, color = brand)) +
+    geom_point() + 
+    geom_smooth(se = F) +
+    facet_wrap(~ brand) +
+    theme_classic(base_size = 15, base_family = "serif") +
+    theme(plot.title = element_text(hjust = 0.5, face = "bold", 
+                                    size = 20), 
+          axis.title = element_text(size = 18)) +
+    labs(
+      x = " Year", 
+      y = "Number of Ads", 
+      title = "Superbowl Ad Abundance"
+    )
+
+ ## Plot 2: change in duration over time 
+    
+    ggplot(youtube, aes(x = year, y = duration_seconds, color = brand)) + 
+      geom_point() +
+      geom_smooth(se = TRUE) + 
+      facet_wrap(~ brand, scales = "free_y", nrow = 4, ncol = 3) +
+      theme_classic(base_size = 15, base_family = "serif") +
+      theme(plot.title = element_text(hjust = 0.5, face = "bold", 
+                                      size = 20), 
+            axis.title = element_text(size = 18)) +
+      labs( 
+        x = "Year", 
+        y = "Ad Duration (Seconds)", 
+        title = "Trends in Superbowl Ad Duration")
+
+    ## Plot 3: Trends in qnimal = TRUE over time 
+      ### function for all future plots 
+            plot_trend <- function(data, theme) { data %>% 
+                group_by(brand, year) %>% 
+                summarise(count = sum({{theme}}, na.rm = TRUE)) %>% 
+                ggplot(aes(x = year, y = count)) + 
+                geom_point() + 
+                geom_smooth() + 
+                facet_wrap(~ brand, scales = "free_y", nrow = 4, ncol = 3)
+            }
+            
+            plot_trend(youtube, animals)
+            
+    ## Plot 4: Trends in funny = TRUE over time 
+
+            plot_trend(youtube, funny)
+            
+    ## Plot 5: Trends in patriotic = TRUE over time
+            plot_trend(youtube, patriotic)
+  
+    ## Plot 6: Trends in celebrity = TRUE over time
+            plot_trend(youtube, celebrity)
+
+    ## Plot 7: Trends in danger = TRUE over time
+            plot_trend(youtube, danger)
+
+    ## Plot 8: Trends in use_sex = TRUE over time
+            plot_trend(youtube, use_sex)
+
+    ## Plot 9: Trends in show_product_quickly = TRUE over time
+            plot_trend(youtube, show_product_quickly)
+
+#---------
+
+
+# Tab 4:Documentation/ methods 
+
 
