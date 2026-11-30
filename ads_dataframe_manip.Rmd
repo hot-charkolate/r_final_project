@@ -1,5 +1,5 @@
 ---
-title: "temp_file_to_set_up_repo"
+title: "ads_dataframe_manip"
 author: "Charlie Dees"
 date: "`r Sys.Date()`"
 output: html_document
@@ -11,37 +11,48 @@ knitr::opts_chunk$set(echo = TRUE)
 ```
 
 
-# Toying with Data
+Assigning brands into product groupings
 
 ```{r pressure, echo=FALSE, warning=F, message=F}
 
 library(tidyverse)
-library(plotly)
-library(leaflet)
 library(readxl)
-library(DT)
 
-ads.raw <- read_xlsx('superbowl_ads_new.xlsx')
+ads.raw <- read_xlsx('data/superbowl_ads_new.xlsx')
 
 ads <- ads.raw %>%  
   rename(official_source = `Found by hand`,
          notes = ...13) %>%
   mutate(product = case_when(brand %in% c('Amazon') ~ 'Retail',
-                             brand %in% c('Base44') ~ '',
+                             brand %in% c('Base44', 'Dialpad', 'Genspark', 'GoDaddy', 'Wix', 
+                                          'Google', 'Meta', 'Microsoft', 'OpenAI', 'Salesforce') ~ 'Tech/AI',
                              brand %in% c('Bud Light', 'Budweiser') ~ 'Beer',
                              brand %in% c('Coca-Cola', 'Pepsi') ~ 'Soda',
-                             brand %in% c('Kia', 'Hynudai', 'Toyota') ~ 'Car',
+                             brand %in% c('Kia', 'Hyundai', 'Toyota') ~ 'Car',
                              .default = 'Other'))
 
-ads %>%
-  ggplot(aes(x = year,
-             y = duration_seconds, 
-             color = product)) +
-  geom_point(aes(shape = danger)) +
-  geom_smooth(se = F) +
-  theme_bw()
-
-# stock markets; compare competitors 
+write_csv(ads, 'data/superbowl_ads_no_lengths.csv')
 
 ```
 
+
+Finding lengths of ads using Google/Youtube API
+
+```{r}
+library(tuber)
+library(rvest)
+library(httr)
+
+# Remember to keep this key private
+
+api_key = 'AIzaSyBt0wrDpL29578RK6KgaDsr-vnRVVHHP6k'
+
+# Youtube IDs follow the 'v=' portion of the video URL
+
+all_ids <- ads$youtube_url %>% 
+  str_remove_all('https://www.youtube.com/watch') %>% 
+  str_remove('\\?v=') %>% 
+  str_subset('NA',
+             negate = TRUE)
+
+```
