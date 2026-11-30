@@ -4,16 +4,16 @@ library(rvest)
 library(httr)
 library(readxl)
 
-raw_data <- read_xlsx('data/superbowl_ads_new.xlsx')
+ads <- read_xlsx('data/superbowl_ads_new.xlsx')
 
 all_ids <- raw_data$youtube_url %>% 
-  str_remove_all("https://www.youtube.com/watch") %>% 
-  str_remove("\\?v=") %>% 
-  str_subset("NA", negate = TRUE)
+  str_remove_all('https://www.youtube.com/watch') %>% 
+  str_remove('\\?v=') %>% 
+  str_subset('NA', negate = TRUE)
 
 all_ids
 
-api_key = 'AIzaSyBt0wrDpL29578RK6KgaDsr-vnRVVHHP6k'
+api_key = 'AIzaSyBt0wrDpL29578RK6KgaDsr-vnRVVHHP6k' 
 
 get_youtube_data <- function(ids_in, 
                              query_type = 'statistics'){
@@ -42,13 +42,15 @@ get_youtube_data <- function(ids_in,
 
 get_youtube_details <- function(ids_in){
   
-  url_in <- modify_url("https://www.googleapis.com/youtube/v3/videos", 
-                       query = list(
-                         "part" = "snippet",
-                         "id" = paste(ids_in, collapse=","),
-                         "key" = api_key)
+  url_in <- modify_url('https://www.googleapis.com/youtube/v3/videos', 
+                       query = list('part' = 'snippet',
+                                    'id' = paste(ids_in, 
+                                                 collapse = ','),
+                                    'key' = api_key)
   )
-  out_content <- content(GET(url_in), as = "parsed", type = "application/json")
+  out_content <- content(GET(url_in), 
+                         as = 'parsed', 
+                         type = 'application/json')
   
   out_content$items %>% 
     enframe() %>% 
@@ -59,13 +61,15 @@ get_youtube_details <- function(ids_in){
 
 get_youtube_duration <- function(ids_in){
   
-  url_in <- modify_url("https://www.googleapis.com/youtube/v3/videos", 
-                       query = list(
-                         "part" = "contentDetails",
-                         "id" = paste(ids_in, collapse=","),
-                         "key" = api_key)
+  url_in <- modify_url('https://www.googleapis.com/youtube/v3/videos', 
+                       query = list('part' = 'contentDetails',
+                                    'id' = paste(ids_in, 
+                                                 collapse = ','),
+                                    'key' = api_key)
   )
-  out_content <- content(GET(url_in), as = "parsed", type = "application/json")
+  out_content <- content(GET(url_in), 
+                         as = 'parsed', 
+                         type = 'application/json')
   
   out_content$items %>% 
     enframe() %>% 
@@ -79,9 +83,9 @@ all_vid_durations <- all_ids %>%
   split(ceiling(seq_along(all_ids) / 50)) %>% 
   map_dfr(get_youtube_duration) %>% 
   mutate(
-    hours   = str_match(duration, "(\\d+)H")[, 2] %>% as.numeric() %>% replace_na(0),
-    minutes = str_match(duration, "(\\d+)M")[, 2] %>% as.numeric() %>% replace_na(0),
-    seconds = str_match(duration, "(\\d+)S")[, 2] %>% as.numeric() %>% replace_na(0),
+    hours   = str_match(duration, '(\\d+)H')[, 2] %>% as.numeric() %>% replace_na(0),
+    minutes = str_match(duration, '(\\d+)M')[, 2] %>% as.numeric() %>% replace_na(0),
+    seconds = str_match(duration, '(\\d+)S')[, 2] %>% as.numeric() %>% replace_na(0),
     duration_seconds = hours * 3600 + minutes * 60 + seconds
   ) %>% 
   select(id, duration_iso = duration, duration_seconds)
@@ -91,7 +95,8 @@ all_vid_stats <- list(
   all_ids[51:100],
   all_ids[101:150],
   all_ids[151:200],
-  all_ids[201:length(all_ids)]
+  all_ids[201:250],
+  all_ids[250:length(all_ids)]
 ) %>% 
   map_dfr(get_youtube_data)
 
@@ -100,27 +105,28 @@ all_vid_details <- list(
     all_ids[51:100],
     all_ids[101:150],
     all_ids[151:200],
-    all_ids[200:length(all_ids)]
+    all_ids[201:250],
+    all_ids[250:length(all_ids)]
     ) %>% 
   map_dfr(get_youtube_details)
 
 clean_details <- all_vid_details %>% 
   hoist(thumbnails, 
-        thumbnail = list("standard", "url")) %>% 
+        thumbnail = list('standard', 'url')) %>% 
   select(id, published_at, title:category_id, -tags, -thumbnails)
 
 combo_vid <- all_vid_stats %>% 
-  left_join(clean_details, by = "id") %>% 
-  left_join(all_vid_durations, by = "id") %>% 
+  left_join(clean_details, by = 'id') %>% 
+  left_join(all_vid_durations, by = 'id') %>% 
   select(-name)
 
-all_youtube <- raw_data %>% 
-  mutate(id = str_remove(youtube_url, "https://www.youtube.com/watch") %>% 
-           str_remove("\\?v=")) %>% 
+all_youtube <- ads %>% 
+  mutate(id = str_remove(youtube_url, 'https://www.youtube.com/watch') %>% 
+           str_remove('\\?v=')) %>% 
   left_join(combo_vid) %>% 
   mutate(across(view_count:comment_count, as.integer)) 
 
-#write_csv(all_youtube, "youtube.csv")
+write_csv(all_youtube, 'youtube.csv')
 
 all_youtube %>% 
   glimpse()
