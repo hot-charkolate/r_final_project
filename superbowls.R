@@ -8,6 +8,11 @@ library(plotly)
 library(purrr)
 ##----------------------------
 
+##Notes
+#258 should be removed its part of the halftime show
+#There are many old ones without time data that could be added by checking
+#superbowls.com
+
 # Import data and OG Github code ------------
 raw_data <- read_csv("https://raw.githubusercontent.com/fivethirtyeight/superbowl-ads/main/superbowl-ads.csv")
 
