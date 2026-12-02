@@ -5,7 +5,7 @@ date: "2026-11-30"
 output: flexdashboard::flex_dashboard
 ---
 
-```{r setup, include=FALSE}
+```{r setup, include=FALSE, warning=FALSE, echo = FALSE}
 library(tidyverse)
 library(readxl)
 library(readr)
@@ -15,14 +15,23 @@ library(leaflet)
 library(leafpop)
 library(DT)
 library(flexdashboard)
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE
+)
 ```
 
+# Stock Market {.tabset}
 
-###
+### Stock market
 
 ```{r}
+youtube <- read_csv("data/youtube.csv")
 
 ```
+
+# Map {.tabset}
 
 ### Map
 
@@ -76,6 +85,259 @@ leaflet(superbowls) |>
             popup = popupGraph(plots, width = 450, height = 300),
            clusterOptions = markerClusterOptions(
              spiderfyOnMaxZoom = TRUE,
+<<<<<<< HEAD
              zoomToBoundsOnClick = TRUE))
+=======
+             zoomToBoundsOnClick = TRUE)) |> 
+
+## adding barcharts as popups
+
+
+>>>>>>> c0096164a9b5c059f84477c9607524633670fa4d
 ```
+
+
+# Trends In Ads Over Time {.tabset}
+
+```{r Functions for plots, warning=FALSE}
+  ### function for facet wrapped plots by product
+           
+            plot_trend <- function(data, theme) {
+              plot_data <- data %>% 
+                group_by(product, year, brand) %>% 
+                summarise(count = sum(.data[[theme]], na.rm = TRUE), .groups = "drop") 
+              
+              plot <- ggplot(plot_data, aes(x = year, y = count)) + 
+                geom_point(alpha = 0.7, aes(color = brand)) + 
+                geom_smooth() + 
+                facet_wrap(~ product, nrow = 4, ncol = 3) +
+                theme_classic(base_size = 15, base_family = "serif") +
+                theme(
+                  plot.title = element_text(hjust = 0.5, face = "bold", size = 20), 
+                  axis.title = element_text(size = 18), 
+                  legend.position = "none"
+                ) +
+                labs(
+                  x = "Year", 
+                  y = "Ad Count"
+                ) + 
+                ggtitle(rlang::englue("Use of {{theme}} in Advertisement"))
+              
+              ggplotly(plot)
+            }
+            
+
+            
+## Function for Overal data plots 
+            overall_trend <- function(data, theme) {
+              plot_data <- data %>% 
+                group_by(brand, product, year) %>% 
+                summarise(count = sum(.data[[theme]], na.rm = TRUE), .groups = "drop") 
+              
+              overall_plot <- ggplot(plot_data, aes(x = year, y = count)) + 
+                geom_point(alpha = 0.7, aes(color = brand)) + 
+                geom_smooth() + 
+                theme_classic(base_size = 15, base_family = "serif") +
+                theme(
+                  plot.title = element_text(hjust = 0.5, face = "bold", size = 20), 
+                  axis.title = element_text(size = 18), 
+                  legend.position = "none"
+                ) +
+                labs(
+                  x = "Year", 
+                  y = "Ad Count"
+                ) + 
+                ggtitle(rlang::englue("Use of {{theme}} in Advertisement"))
+              
+              ggplotly(overall_plot)
+            }
+            
+          
+```
+
+Column {.tabset}
+-------------------------------------
+
+### Abundance of Ads Over Time
+
+```{r}
+  youtube_count <- youtube %>% group_by(product, year, brand) %>% 
+  mutate("count" = n())
+
+# plot by product and brand
+ counts <- ggplot(youtube_count, aes(x = year, y = count)) +
+    geom_point(alpha = 0.5, aes(color = brand)) + 
+    geom_smooth(se = F) +
+    facet_wrap(~ product) +
+    theme_classic(base_size = 15, base_family = "serif") +
+    theme(plot.title = element_text(hjust = 0.5, face = "bold", 
+                                    size = 20), 
+          axis.title = element_text(size = 18), 
+          legend.position = "none") +
+    labs(
+      x = " Year", 
+      y = "Number of Ads", 
+      title = "Superbowl Ad Abundance"
+    ) 
+  
+  counts_plot <- ggplotly(counts)
+  
+  # Overall trends
+   
+  overall_counts <- youtube %>%
+  group_by(year, product) %>%
+  summarise(
+    count = n(),
+    .groups = "drop"
+  )
+
+counts_overall <- ggplot(
+  overall_counts,
+  aes(x = year, y = count, fill = product)
+) +
+  geom_col() +
+  theme_classic(
+    base_size = 15,
+    base_family = "serif"
+  ) +
+  theme(
+    plot.title = element_text(
+      hjust = 0.5,
+      face = "bold",
+      size = 20
+    ),
+    axis.title = element_text(size = 18),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "right"
+  ) +
+  labs(
+    x = "Year",
+    y = "Number of Ads",
+    fill = "Product",
+    title = "Super Bowl Ad Abundance by Product"
+  )
+
+
+subplot(counts_plot, counts_overall, nrows = 2) 
+  
+```
+ 
+### Duration of Ads Over Time
+
+```{r}
+ duration <- ggplot(youtube, aes(x = year, y = duration_seconds)) + 
+      geom_point(alpha = 0.5, aes(color = brand)) +
+      geom_smooth(se = FALSE) + 
+      facet_wrap(~ product, nrow = 4, ncol = 3) +
+      geom_hline(
+        yintercept = c(30, 60),
+        linetype = "dashed"
+      ) +
+      theme_classic(base_size = 15, base_family = "serif") +
+      theme(plot.title = element_text(hjust = 0.5, 
+                                      face = "bold", 
+                                      size = 20), 
+            axis.title = element_text(size = 18), 
+            legend.position = "none") +
+      labs( 
+        x = "Year", 
+        y = "Ad Duration (Seconds)", 
+        title = "Trends in Superbowl Ad Duration")
+    
+    
+  # Overall duration
+    overall_dur <- ggplot(youtube, aes(x = year, y = duration_seconds)) + 
+      geom_point(alpha = 0.5, aes(color = brand)) +
+      geom_smooth(se = FALSE) + 
+      geom_hline(
+        yintercept = c(30, 60),
+        linetype = "dashed"
+      ) + 
+      theme_classic(base_size = 15, base_family = "serif") +
+      theme(plot.title = element_text(hjust = 0.5, 
+                                      face = "bold", 
+                                      size = 20), 
+            axis.title = element_text(size = 18), 
+            legend.position = "none") +
+      labs( 
+        x = "Year", 
+        y = "Ad Duration (Seconds)", 
+        title = "Trends in Superbowl Ad Duration")
+    
+  
+ subplot(ggplotly(duration), ggplotly(overall_dur), nrows = 2)
+```
+
+### Use of Animals
+
+```{r}
+   ### Rename columns to fit plot better 
+    youtube <- youtube %>% rename(sex = "use_sex", 
+                                  Quick_Product_Placement = "show_product_quickly")
+      
+pao <- overall_trend(youtube, "animals")            
+pa <- plot_trend(youtube, "animals")
+
+subplot(pao, pa, nrows = 2)    
+            
+```
+
+### Use of Humor
+
+```{r, fig.height=10, fig.width=5}
+pfo <- overall_trend(youtube, "funny")
+pf <- plot_trend(youtube, "funny")
+    
+subplot(pfo, pf, nrows = 2)        
+```
+
+
+### Use of Patriatism 
+
+```{r}
+ppo <- overall_trend(youtube, "patriotic")
+pp <- plot_trend(youtube, "patriotic")
+ 
+subplot(ppo, pp, nrows = 2)    
+```
+
+
+### Use of Celebrities
+
+```{r}
+pco <- overall_trend(youtube, "celebrity")
+pc <- plot_trend(youtube, "celebrity")
+
+subplot(pco, pc, nrows = 2)    
+```
+
+
+### Use of Danger
+
+```{r}
+pdo <- overall_trend(youtube, "danger") 
+pd <- plot_trend(youtube, "danger")
+  
+subplot(pdo, pd, nrows = 2)              
+```
+
+
+### Use of Sex 
+
+```{r}
+pso <- overall_trend(youtube, "sex")
+ps <- plot_trend(youtube, "sex")
+
+subplot(pso, ps, nrows = 2)    
+```
+
+### Quick Product Placement
+
+```{r}
+pqo <- overall_trend(youtube, "Quick_Product_Placement")
+pq <- plot_trend(youtube, "Quick_Product_Placement")
+
+subplot(pqo, pq, nrows = 2)   
+```
+
 
