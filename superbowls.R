@@ -6,12 +6,8 @@ library(rvest)
 library(httr)
 library(plotly)
 library(purrr)
+library(rlang)
 ##----------------------------
-
-##Notes
-#258 should be removed its part of the halftime show
-#There are many old ones without time data that could be added by checking
-#superbowls.com
 
 # Import data and OG Github code ------------
 raw_data <- read_csv("https://raw.githubusercontent.com/fivethirtyeight/superbowl-ads/main/superbowl-ads.csv")
@@ -167,7 +163,8 @@ ggplot(youtube, aes(x = year, y = duration_seconds)) +
     theme_classic(base_size = 15, base_family = "serif") +
     theme(plot.title = element_text(hjust = 0.5, face = "bold", 
                                     size = 20), 
-          axis.title = element_text(size = 18)) +
+          axis.title = element_text(size = 18), 
+          legend.position = "none") +
     labs(
       x = " Year", 
       y = "Number of Ads", 
@@ -187,17 +184,23 @@ ggplot(youtube, aes(x = year, y = duration_seconds)) +
         linetype = "dashed"
       ) + 
       theme_classic(base_size = 15, base_family = "serif") +
-      theme(plot.title = element_text(hjust = 0.5, face = "bold", 
+      theme(plot.title = element_text(hjust = 0.5, 
+                                      face = "bold", 
                                       size = 20), 
-            axis.title = element_text(size = 18)) +
+            axis.title = element_text(size = 18), 
+            legend.position = "none") +
       labs( 
         x = "Year", 
         y = "Ad Duration (Seconds)", 
         title = "Trends in Superbowl Ad Duration")
     
-    ggplotly(duration)
+    ggplotly(duration) 
 
     ## Plot 3: Trends in animal = TRUE over time 
+      ### Rename columns to fit plot better 
+    youtube <- youtube %>% rename(sex = "use_sex", 
+                                  Quick_Product_Placement = "show_product_quickly")
+      
       ### function for all future plots 
            
             plot_trend <- function(data, theme) {
@@ -212,13 +215,14 @@ ggplot(youtube, aes(x = year, y = duration_seconds)) +
                 theme_classic(base_size = 15, base_family = "serif") +
                 theme(
                   plot.title = element_text(hjust = 0.5, face = "bold", size = 20), 
-                  axis.title = element_text(size = 18)
+                  axis.title = element_text(size = 18), 
+                  legend.position = "none"
                 ) +
                 labs(
                   x = "Year", 
-                  y = "Ad Count", 
-                  title = "Advertising Tactics Over Time"
-                )
+                  y = "Ad Count"
+                ) + 
+                ggtitle(rlang::englue("Use of {{theme}} in Advertisement"))
               
               ggplotly(plot)
             }
@@ -237,13 +241,14 @@ ggplot(youtube, aes(x = year, y = duration_seconds)) +
                 theme_classic(base_size = 15, base_family = "serif") +
                 theme(
                   plot.title = element_text(hjust = 0.5, face = "bold", size = 20), 
-                  axis.title = element_text(size = 18)
+                  axis.title = element_text(size = 18), 
+                  legend.position = "none"
                 ) +
                 labs(
                   x = "Year", 
-                  y = "Ad Count", 
-                  title = "Advertising Tactics Over Time"
-                )
+                  y = "Ad Count"
+                ) + 
+                ggtitle(rlang::englue("Use of {{theme}} in Advertisement"))
               
               ggplotly(overall_plot)
             }
@@ -269,12 +274,12 @@ ggplot(youtube, aes(x = year, y = duration_seconds)) +
             overall_trend(youtube, "danger")
 
     ## Plot 8: Trends in use_sex = TRUE over time
-            plot_trend(youtube, "use_sex")
-            overall_trend(youtube, "use_sex")
+            plot_trend(youtube, "sex")
+            overall_trend(youtube, "sex")
 
     ## Plot 9: Trends in show_product_quickly = TRUE over time
-            plot_trend(youtube, "show_product_quickly")
-            overall_trend(youtube, "show_product_quickly")
+            plot_trend(youtube, "Quick_Product_Placement")
+            overall_trend(youtube, "Quick_Product_Placement")
 
 #---------
 
