@@ -34,7 +34,7 @@ youtube <- read_csv("data/youtube.csv")
 
 ### Map
 
-``{r}
+```{r}
 superbowls <- read_excel("super_bowl_coordinates_2000_2026.xlsx")
 ads <- read.csv("youtube.csv")
 
@@ -62,7 +62,7 @@ leaflet(superbowls) |>
 ## adding barcharts as popups
 
 
-``
+```
 
 
 # Trends In Ads Over Time {.tabset}
@@ -132,6 +132,7 @@ Column {.tabset}
   youtube_count <- youtube %>% group_by(product, year, brand) %>% 
   mutate("count" = n())
 
+# plot by product and brand
  counts <- ggplot(youtube_count, aes(x = year, y = count)) +
     geom_point(alpha = 0.5, aes(color = brand)) + 
     geom_smooth(se = F) +
@@ -147,7 +148,45 @@ Column {.tabset}
       title = "Superbowl Ad Abundance"
     ) 
   
-  ggplotly(counts)
+  counts_plot <- ggplotly(counts)
+  
+  # Overall trends
+   
+  overall_counts <- youtube %>%
+  group_by(year, product) %>%
+  summarise(
+    count = n(),
+    .groups = "drop"
+  )
+
+counts_overall <- ggplot(
+  overall_counts,
+  aes(x = year, y = count, fill = product)
+) +
+  geom_col() +
+  theme_classic(
+    base_size = 15,
+    base_family = "serif"
+  ) +
+  theme(
+    plot.title = element_text(
+      hjust = 0.5,
+      face = "bold",
+      size = 20
+    ),
+    axis.title = element_text(size = 18),
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "right"
+  ) +
+  labs(
+    x = "Year",
+    y = "Number of Ads",
+    fill = "Product",
+    title = "Super Bowl Ad Abundance by Product"
+  )
+
+
+subplot(counts_plot, counts_overall, nrows = 2) 
   
 ```
  
@@ -158,6 +197,26 @@ Column {.tabset}
       geom_point(alpha = 0.5, aes(color = brand)) +
       geom_smooth(se = FALSE) + 
       facet_wrap(~ product, nrow = 4, ncol = 3) +
+      geom_hline(
+        yintercept = c(30, 60),
+        linetype = "dashed"
+      ) +
+      theme_classic(base_size = 15, base_family = "serif") +
+      theme(plot.title = element_text(hjust = 0.5, 
+                                      face = "bold", 
+                                      size = 20), 
+            axis.title = element_text(size = 18), 
+            legend.position = "none") +
+      labs( 
+        x = "Year", 
+        y = "Ad Duration (Seconds)", 
+        title = "Trends in Superbowl Ad Duration")
+    
+    
+  # Overall duration
+    overall_dur <- ggplot(youtube, aes(x = year, y = duration_seconds)) + 
+      geom_point(alpha = 0.5, aes(color = brand)) +
+      geom_smooth(se = FALSE) + 
       geom_hline(
         yintercept = c(30, 60),
         linetype = "dashed"
@@ -173,7 +232,8 @@ Column {.tabset}
         y = "Ad Duration (Seconds)", 
         title = "Trends in Superbowl Ad Duration")
     
-    ggplotly(duration) 
+  
+ subplot(ggplotly(duration), ggplotly(overall_dur), nrows = 2)
 ```
 
 ### Use of Animals
@@ -186,7 +246,7 @@ Column {.tabset}
 pao <- overall_trend(youtube, "animals")            
 pa <- plot_trend(youtube, "animals")
 
-subplot(pa, pao, nrows = 2)    
+subplot(pao, pa, nrows = 2)    
             
 ```
 
@@ -196,7 +256,7 @@ subplot(pa, pao, nrows = 2)
 pfo <- overall_trend(youtube, "funny")
 pf <- plot_trend(youtube, "funny")
     
-subplot(pf, pfo, nrows = 2)        
+subplot(pfo, pf, nrows = 2)        
 ```
 
 
@@ -206,7 +266,7 @@ subplot(pf, pfo, nrows = 2)
 ppo <- overall_trend(youtube, "patriotic")
 pp <- plot_trend(youtube, "patriotic")
  
-subplot(pp, ppo, nrows = 2)    
+subplot(ppo, pp, nrows = 2)    
 ```
 
 
@@ -216,7 +276,7 @@ subplot(pp, ppo, nrows = 2)
 pco <- overall_trend(youtube, "celebrity")
 pc <- plot_trend(youtube, "celebrity")
 
-subplot(pc, pco, nrows = 2)    
+subplot(pco, pc, nrows = 2)    
 ```
 
 
@@ -226,22 +286,26 @@ subplot(pc, pco, nrows = 2)
 pdo <- overall_trend(youtube, "danger") 
 pd <- plot_trend(youtube, "danger")
   
-subplot(pd, pdo, nrows = 2)              
+subplot(pdo, pd, nrows = 2)              
 ```
 
 
 ### Use of Sex 
 
 ```{r}
-overall_trend(youtube, "sex")
-plot_trend(youtube, "sex")
+pso <- overall_trend(youtube, "sex")
+ps <- plot_trend(youtube, "sex")
+
+subplot(pso, ps, nrows = 2)    
 ```
 
 ### Quick Product Placement
 
 ```{r}
-overall_trend(youtube, "Quick_Product_Placement")
-plot_trend(youtube, "Quick_Product_Placement")
+pqo <- overall_trend(youtube, "Quick_Product_Placement")
+pq <- plot_trend(youtube, "Quick_Product_Placement")
+
+subplot(pqo, pq, nrows = 2)   
 ```
 
 
