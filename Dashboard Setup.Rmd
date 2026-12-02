@@ -30,7 +30,6 @@ library(flexdashboard)
 superbowls <- read_excel("super_bowl_coordinates_2000_2026.xlsx")
 ads <- read.csv("data/youtube.csv")
 
-
 categories_by_year <- ads |>
   group_by(year) |>
   summarize( Funny = sum(funny, na.rm = TRUE),
@@ -49,21 +48,34 @@ plot_data <- map_data |>
                names_to = "category",
                values_to = "count")
 
-
+plots <- map(map_data$year, ~plot_data |>
+    filter(year == .x) |>
+    ggplot(aes(x = category, y = count, fill = category)) +
+    scale_fill_brewer(palette = "Greens") +
+    geom_col() +
+    coord_flip() +
+    scale_y_continuous(breaks = scales::breaks_width(1)) +
+ labs(
+  title = paste("Super Bowl", as.roman(.x - 1966), "Ads"),
+  subtitle = .x,
+  x = NULL,
+  y = "Number of Ads"
+) +
+theme_minimal() +
+theme(
+  legend.position = "none",
+  plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
+  plot.subtitle = element_text(size = 12, color = "gray40", hjust = 0.5),
+  panel.grid.minor = element_blank(),
+  panel.grid.major.y = element_blank()))
 
 leaflet(superbowls) |>
   addTiles() |>
   addMarkers(lng = ~longitude,
            lat = ~latitude,
-           popup = ~as.character(year),
+            popup = popupGraph(plots, width = 450, height = 300),
            clusterOptions = markerClusterOptions(
              spiderfyOnMaxZoom = TRUE,
-             zoomToBoundsOnClick = TRUE)) |> 
-  
-  
-
-## Add bar chart on inside of popup
-
-
+             zoomToBoundsOnClick = TRUE))
 ```
 
