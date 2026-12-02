@@ -4,6 +4,8 @@ library(tidyverse)
 library(tuber)
 library(rvest)
 library(httr)
+library(plotly)
+library(purrr)
 ##----------------------------
 
 # Import data and OG Github code ------------
@@ -126,29 +128,14 @@ all_youtube %>%
 
 # Read in Data and continue to clean ---------------
 
-youtube <- read_csv("youtube.csv")
+youtube <- read_csv("data/youtube.csv")
 
 ggplot(youtube, aes(x = year, y = duration_seconds)) + 
   geom_point() +
   geom_smooth() +
-  facet_wrap(~ brand)
+  facet_wrap(~ product)
 
-  ## Count of uses animals
-animals <- youtube %>% 
-  group_by(year) %>% 
-  mutate(animal_count = sum(animals))
-  
-ggplot(animals, aes(x = year, y = animal_count)) + 
-  geom_point() +
-  geom_smooth() 
 
-celebrity <- youtube %>% 
-  group_by(year) %>% 
-  mutate(celeb_count = sum(celebrity))
-
-ggplot(celebrity, aes(x = year, y = celeb_count)) + 
-  geom_point() +
-  geom_smooth() 
 ## --------------------------------------------------
 
 
@@ -156,21 +143,22 @@ ggplot(celebrity, aes(x = year, y = celeb_count)) +
   
 
 # Tab 1: Possibly a map with location of each Superbowl with number of adds of each brand
+  ## leader board with Video of most likes, comments, views ets. 
 
 
-# Tab 2: Changes in stock market of companies used in ads before
+# Tab 2: Success of ads: Changes in stock market of companies used in ads before, likes and views based on themes
 
 
 # Tab 3: linear regressions of ad "themes" and video length over time by category using tabs------
 
   ## Plot 1: Brand abundance over time 
-  youtube_count <- youtube %>% group_by(brand, year) %>% 
+  youtube_count <- youtube %>% group_by(product, year, brand) %>% 
   mutate("count" = n())
 
-  ggplot(youtube_count, aes(x = year, y = count, color = brand)) +
-    geom_point() + 
+  counts <- ggplot(youtube_count, aes(x = year, y = count)) +
+    geom_point(alpha = 0.5, aes(color = brand)) + 
     geom_smooth(se = F) +
-    facet_wrap(~ brand) +
+    facet_wrap(~ product) +
     theme_classic(base_size = 15, base_family = "serif") +
     theme(plot.title = element_text(hjust = 0.5, face = "bold", 
                                     size = 20), 
@@ -179,14 +167,20 @@ ggplot(celebrity, aes(x = year, y = celeb_count)) +
       x = " Year", 
       y = "Number of Ads", 
       title = "Superbowl Ad Abundance"
-    )
+    ) 
+  
+  ggplotly(counts)
 
  ## Plot 2: change in duration over time 
     
-    ggplot(youtube, aes(x = year, y = duration_seconds, color = brand)) + 
-      geom_point() +
-      geom_smooth(se = TRUE) + 
-      facet_wrap(~ brand, scales = "free_y", nrow = 4, ncol = 3) +
+    duration <- ggplot(youtube, aes(x = year, y = duration_seconds)) + 
+      geom_point(alpha = 0.5, aes(color = brand)) +
+      geom_smooth(se = FALSE) + 
+      facet_wrap(~ product, nrow = 4, ncol = 3) +
+      geom_hline(
+        yintercept = c(30, 60),
+        linetype = "dashed"
+      ) + 
       theme_classic(base_size = 15, base_family = "serif") +
       theme(plot.title = element_text(hjust = 0.5, face = "bold", 
                                       size = 20), 
@@ -195,38 +189,87 @@ ggplot(celebrity, aes(x = year, y = celeb_count)) +
         x = "Year", 
         y = "Ad Duration (Seconds)", 
         title = "Trends in Superbowl Ad Duration")
+    
+    ggplotly(duration)
 
-    ## Plot 3: Trends in qnimal = TRUE over time 
+    ## Plot 3: Trends in animal = TRUE over time 
       ### function for all future plots 
-            plot_trend <- function(data, theme) { data %>% 
-                group_by(brand, year) %>% 
-                summarise(count = sum({{theme}}, na.rm = TRUE)) %>% 
-                ggplot(aes(x = year, y = count)) + 
-                geom_point() + 
+           
+            plot_trend <- function(data, theme) {
+              plot_data <- data %>% 
+                group_by(product, year, brand) %>% 
+                summarise(count = sum(.data[[theme]], na.rm = TRUE), .groups = "drop") 
+              
+              plot <- ggplot(plot_data, aes(x = year, y = count)) + 
+                geom_point(alpha = 0.7, aes(color = brand)) + 
                 geom_smooth() + 
-                facet_wrap(~ brand, scales = "free_y", nrow = 4, ncol = 3)
+                facet_wrap(~ product, nrow = 4, ncol = 3) +
+                theme_classic(base_size = 15, base_family = "serif") +
+                theme(
+                  plot.title = element_text(hjust = 0.5, face = "bold", size = 20), 
+                  axis.title = element_text(size = 18)
+                ) +
+                labs(
+                  x = "Year", 
+                  y = "Ad Count", 
+                  title = "Advertising Tactics Over Time"
+                )
+              
+              ggplotly(plot)
             }
             
-            plot_trend(youtube, animals)
+            plot_trend(youtube, "animals")
+            
+            ## Overall plot
+            overall_trend <- function(data, theme) {
+              plot_data <- data %>% 
+                group_by(brand, product, year) %>% 
+                summarise(count = sum(.data[[theme]], na.rm = TRUE), .groups = "drop") 
+              
+              overall_plot <- ggplot(plot_data, aes(x = year, y = count)) + 
+                geom_point(alpha = 0.7, aes(color = brand)) + 
+                geom_smooth() + 
+                theme_classic(base_size = 15, base_family = "serif") +
+                theme(
+                  plot.title = element_text(hjust = 0.5, face = "bold", size = 20), 
+                  axis.title = element_text(size = 18)
+                ) +
+                labs(
+                  x = "Year", 
+                  y = "Ad Count", 
+                  title = "Advertising Tactics Over Time"
+                )
+              
+              ggplotly(overall_plot)
+            }
+            
+            
+            overall_trend(youtube, "animals")
             
     ## Plot 4: Trends in funny = TRUE over time 
 
-            plot_trend(youtube, funny)
+            plot_trend(youtube, "funny")
+            overall_trend(youtube, "funny")
             
     ## Plot 5: Trends in patriotic = TRUE over time
-            plot_trend(youtube, patriotic)
+            plot_trend(youtube, "patriotic")
+            overall_trend(youtube, "patriotic")
   
     ## Plot 6: Trends in celebrity = TRUE over time
-            plot_trend(youtube, celebrity)
+            plot_trend(youtube, "celebrity")
+            overall_trend(youtube, "celebrity")
 
     ## Plot 7: Trends in danger = TRUE over time
-            plot_trend(youtube, danger)
+            plot_trend(youtube, "danger")
+            overall_trend(youtube, "danger")
 
     ## Plot 8: Trends in use_sex = TRUE over time
-            plot_trend(youtube, use_sex)
+            plot_trend(youtube, "use_sex")
+            overall_trend(youtube, "use_sex")
 
     ## Plot 9: Trends in show_product_quickly = TRUE over time
-            plot_trend(youtube, show_product_quickly)
+            plot_trend(youtube, "show_product_quickly")
+            overall_trend(youtube, "show_product_quickly")
 
 #---------
 
