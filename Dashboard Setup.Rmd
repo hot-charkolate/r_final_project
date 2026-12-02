@@ -12,6 +12,7 @@ library(readr)
 library(lubridate)
 library(plotly)
 library(leaflet)
+library(leafpop)
 library(DT)
 library(flexdashboard)
 ```
@@ -27,7 +28,8 @@ library(flexdashboard)
 
 ```{r}
 superbowls <- read_excel("super_bowl_coordinates_2000_2026.xlsx")
-ads <- read.csv("youtube.csv")
+ads <- read.csv("data/youtube.csv")
+
 
 categories_by_year <- ads |>
   group_by(year) |>
@@ -37,9 +39,17 @@ categories_by_year <- ads |>
              Celebrity = sum(celebrity, na.rm = TRUE),
              Danger = sum(danger, na.rm = TRUE),
              Animals = sum(animals, na.rm = TRUE),
-             `Uses Sex` = sum(use_sex, na.rm = TRUE)) |>
-  pivot_longer(names_to = "category",
+             `Uses Sex` = sum(use_sex, na.rm = TRUE))
+
+map_data <-  superbowls|> 
+            inner_join(categories_by_year, by = "year")
+
+plot_data <- map_data |> 
+               pivot_longer(cols=Funny:`Uses Sex`, 
+               names_to = "category",
                values_to = "count")
+
+
 
 leaflet(superbowls) |>
   addTiles() |>
@@ -49,6 +59,8 @@ leaflet(superbowls) |>
            clusterOptions = markerClusterOptions(
              spiderfyOnMaxZoom = TRUE,
              zoomToBoundsOnClick = TRUE)) |> 
+  
+  
 
 ## Add bar chart on inside of popup
 
