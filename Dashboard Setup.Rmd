@@ -31,6 +31,15 @@ superbowls <- read_excel("super_bowl_coordinates_2000_2026.xlsx")
 leaflet(superbowls) |>
   addTiles() |>
   addMarkers(lng = ~longitude,
-             lat = ~latitude)
+           lat = ~latitude,
+           popup = ~as.character(year),
+           clusterOptions = markerClusterOptions(
+             spiderfyOnMaxZoom = TRUE,
+             zoomToBoundsOnClick = TRUE))
+
+
+## Add bar chart on inside of popup
+
+
 ```
 
