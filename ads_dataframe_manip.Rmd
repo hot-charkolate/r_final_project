@@ -177,3 +177,20 @@ write_csv(all_youtube, 'data/youtube.csv')
 
 
 ```
+
+
+# Combine all data frames after manual scoring
+
+```{r}
+
+ads <- read_xlsx('data/youtube_automatic_worked.xlsx') %>%
+  bind_rows(read_xlsx('data/youtube_charlie.xlsx'),
+            read_xlsx('data/youtube_levi.xlsx'),
+            read_xlsx('data/youtube_nora.xlsx')) %>%
+  filter(!is.na(funny))
+
+# write_csv(ads,
+#           'data/youtube.csv')
+
+```
+
