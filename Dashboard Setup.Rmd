@@ -12,6 +12,7 @@ library(readr)
 library(lubridate)
 library(plotly)
 library(leaflet)
+library(leafpop)
 library(DT)
 library(flexdashboard)
 knitr::opts_chunk$set(
@@ -36,7 +37,7 @@ youtube <- read_csv("data/youtube.csv")
 
 ```{r}
 superbowls <- read_excel("super_bowl_coordinates_2000_2026.xlsx")
-ads <- read.csv("youtube.csv")
+ads <- read.csv("data/youtube.csv")
 
 categories_by_year <- ads |>
   group_by(year) |>
@@ -46,22 +47,53 @@ categories_by_year <- ads |>
              Celebrity = sum(celebrity, na.rm = TRUE),
              Danger = sum(danger, na.rm = TRUE),
              Animals = sum(animals, na.rm = TRUE),
-             `Uses Sex` = sum(use_sex, na.rm = TRUE)) |>
-  pivot_longer(names_to = "category",
+             `Uses Sex` = sum(use_sex, na.rm = TRUE))
+
+map_data <-  superbowls|> 
+            inner_join(categories_by_year, by = "year")
+
+plot_data <- map_data |> 
+               pivot_longer(cols=Funny:`Uses Sex`, 
+               names_to = "category",
                values_to = "count")
+
+plots <- map(map_data$year, ~plot_data |>
+    filter(year == .x) |>
+    ggplot(aes(x = category, y = count, fill = category)) +
+    scale_fill_brewer(palette = "Greens") +
+    geom_col() +
+    coord_flip() +
+    scale_y_continuous(breaks = scales::breaks_width(1)) +
+ labs(
+  title = paste("Super Bowl", as.roman(.x - 1966), "Ads"),
+  subtitle = .x,
+  x = NULL,
+  y = "Number of Ads"
+) +
+theme_minimal() +
+theme(
+  legend.position = "none",
+  plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
+  plot.subtitle = element_text(size = 12, color = "gray40", hjust = 0.5),
+  panel.grid.minor = element_blank(),
+  panel.grid.major.y = element_blank()))
 
 leaflet(superbowls) |>
   addTiles() |>
   addMarkers(lng = ~longitude,
            lat = ~latitude,
-           popup = ~as.character(year),
+            popup = popupGraph(plots, width = 450, height = 300),
            clusterOptions = markerClusterOptions(
              spiderfyOnMaxZoom = TRUE,
+<<<<<<< HEAD
+             zoomToBoundsOnClick = TRUE))
+=======
              zoomToBoundsOnClick = TRUE)) |> 
 
 ## adding barcharts as popups
 
 
+>>>>>>> c0096164a9b5c059f84477c9607524633670fa4d
 ```
 
 
