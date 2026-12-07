@@ -1,7 +1,7 @@
 ---
 title: "Dashboard Setup"
 output: flexdashboard::flex_dashboard
-runtime: shiny
+vertical_layout: scroll
 ---
 
 ```{r setup, include=FALSE, warning=FALSE, echo = FALSE}
