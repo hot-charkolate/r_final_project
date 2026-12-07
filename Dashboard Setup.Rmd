@@ -1,11 +1,11 @@
 ---
 title: "Dashboard Setup"
+author: "Levi Burdine, Charlie Dees, Nora Moss"
 output: flexdashboard::flex_dashboard
 vertical_layout: scroll
 ---
 
 ```{r setup, include=FALSE, warning=FALSE, echo = FALSE}
-library(knitr)
 library(tidyverse)
 library(readxl)
 library(readr)
@@ -33,7 +33,21 @@ Superbowl ads have increased in their cost, viewers, and altered their tactics o
 ### Stock market
 
 ```{r}
-youtube <- read_csv("data/youtube.csv")
+ads <- read_csv('data/youtube.csv')
+dates <- read_csv('data/superbowl_dates.csv')
+stocks <- read_csv('data/nyse_prices_since_2000.csv')
+brands <- read_csv('data/nyse_brand_tickers.csv')
+
+ads <- ads %>%
+  left_join(dates) %>%
+  left_join(brands) %>%
+  filter(!is.na(ticker)) %>%
+  mutate(date = ymd(paste0(year, month, day)))
+
+test <- stocks %>%
+  filter()
+  
+  
 ```
 
 # Map {.tabset}
@@ -99,8 +113,10 @@ leaflet(superbowls) |>
 # Trends In Ads Over Time {.tabset}
 
 ```{r Functions for plots, warning=FALSE}
+  ### Reading in data
+youtube <- read_csv("data/youtube.csv")
   ### function for facet wrapped plots by product
-           
+  
             plot_trend <- function(data, theme) {
               plot_data <- data %>% 
                 group_by(product, year, brand) %>% 
