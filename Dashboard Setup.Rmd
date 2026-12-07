@@ -1,8 +1,9 @@
 ---
 title: "Dashboard Setup"
 author: "Levi Burdine, Charlie Dees, Nora Moss"
-output: flexdashboard::flex_dashboard
-vertical_layout: scroll
+output: 
+  flexdashboard::flex_dashboard:
+    vertical_layout: scroll
 ---
 
 ```{r setup, include=FALSE, warning=FALSE, echo = FALSE}
@@ -23,7 +24,7 @@ knitr::opts_chunk$set(
 ```
 
 Sidebar {.sidebar}
--------------------------------------
+===================================
 
 ### Overview/ Introduction
 The Superbowl is the most watched annual sports game in the United States, with 125.6 million viewers in the most recent 2026 game (Associated Press, 2026). While the game itself has drawn in viewers from across the US since its first game in 1967, many viewers now tune in for the notorious extravagant ads aired between plays. These commercials have a disproportionate impacts on the Superbowl, including impacting its location, and time of kickoff (Margaret O’Halloran, 2026), becoming one of the most iconic symbols of this monumental game.
