@@ -35,7 +35,7 @@ youtube <- read_csv("data/youtube.csv")
 
 ### Map
 
-```{r}
+``{r}
 superbowls <- read_excel("super_bowl_coordinates_2000_2026.xlsx")
 ads <- read.csv("data/youtube.csv")
 
@@ -94,7 +94,7 @@ leaflet(superbowls) |>
 
 
 >>>>>>> c0096164a9b5c059f84477c9607524633670fa4d
-```
+``
 
 
 # Trends In Ads Over Time {.tabset}
