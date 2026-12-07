@@ -35,7 +35,7 @@ youtube <- read_csv("data/youtube.csv")
 
 ### Map
 
-```{r}
+```{r, eval=FALSE}
 superbowls <- read_excel("super_bowl_coordinates_2000_2026.xlsx")
 ads <- read.csv("data/youtube.csv")
 
@@ -85,15 +85,9 @@ leaflet(superbowls) |>
             popup = popupGraph(plots, width = 450, height = 300),
            clusterOptions = markerClusterOptions(
              spiderfyOnMaxZoom = TRUE,
-<<<<<<< HEAD
              zoomToBoundsOnClick = TRUE))
-=======
-             zoomToBoundsOnClick = TRUE)) |> 
+             zoomToBoundsOnClick = TRUE))
 
-## adding barcharts as popups
-
-
->>>>>>> c0096164a9b5c059f84477c9607524633670fa4d
 ```
 
 
@@ -268,7 +262,10 @@ subplot(counts_plot, counts_overall, nrows = 2)
  subplot(ggplotly(duration), ggplotly(overall_dur), nrows = 2)
 ```
 
-### Use of Animals
+### Advertising tactics over time
+
+
+#### Use of Animals
 
 ```{r}
    ### Rename columns to fit plot better 
@@ -282,7 +279,7 @@ subplot(pao, pa, nrows = 2)
             
 ```
 
-### Use of Humor
+#### Use of Humor
 
 ```{r, fig.height=10, fig.width=5}
 pfo <- overall_trend(youtube, "funny")
@@ -292,7 +289,7 @@ subplot(pfo, pf, nrows = 2)
 ```
 
 
-### Use of Patriatism 
+#### Use of Patriatism 
 
 ```{r}
 ppo <- overall_trend(youtube, "patriotic")
@@ -302,7 +299,7 @@ subplot(ppo, pp, nrows = 2)
 ```
 
 
-### Use of Celebrities
+#### Use of Celebrities
 
 ```{r}
 pco <- overall_trend(youtube, "celebrity")
@@ -312,7 +309,7 @@ subplot(pco, pc, nrows = 2)
 ```
 
 
-### Use of Danger
+#### Use of Danger
 
 ```{r}
 pdo <- overall_trend(youtube, "danger") 
@@ -322,7 +319,7 @@ subplot(pdo, pd, nrows = 2)
 ```
 
 
-### Use of Sex 
+#### Use of Sex 
 
 ```{r}
 pso <- overall_trend(youtube, "sex")
@@ -331,7 +328,7 @@ ps <- plot_trend(youtube, "sex")
 subplot(pso, ps, nrows = 2)    
 ```
 
-### Quick Product Placement
+#### Quick Product Placement
 
 ```{r}
 pqo <- overall_trend(youtube, "Quick_Product_Placement")
@@ -340,7 +337,10 @@ pq <- plot_trend(youtube, "Quick_Product_Placement")
 subplot(pqo, pq, nrows = 2)   
 ```
 
+# Inputs {.sidebar}
+-------------------------------------
 # Overview/ Introduction
+
 The Superbowl is the most watched annual sports game in the United States, with 125.6 million viewers in the most recent 2026 game (Associated Press, 2026). While the game itself has drawn in viewers from across the US since its first game in 1967, many viewers now tune in for the notorious extravagant ads aired between plays. These commercials have a disproportionate impacts on the Superbowl, including impacting its location, and time of kickoff (Margaret O’Halloran, 2026), becoming one of the most iconic symbols of this monumental game.
 
 Superbowl ads have increased in their cost, viewers, and altered their tactics over the years to match culture in the US at the time. A 30 second ad that once cost $37,500 in 1967 now costs upwards of $8 million (Langone, 2012)! With that large of an investment, it is important that companies know how typical advertising tactics have performed in the past to maximize future consumer engagement. This project will assess the success of Superbowl commercials between 2000 and 2026 through analyzing their impact on the stock market. In addition, we track changes in tactics used in some of the most popular commercials through history, providing insight into cultural changes in the US. 
