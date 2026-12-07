@@ -1,6 +1,6 @@
 ---
 title: "Dashboard Setup"
-author: "Levi Burdine"
+author: "Levi Burdine, Charlie Dees, Nora Moss"
 date: "2026-11-30"
 output: flexdashboard::flex_dashboard
 ---
