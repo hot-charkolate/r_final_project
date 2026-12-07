@@ -1,8 +1,8 @@
 ---
 title: "Dashboard Setup"
 author: "Levi Burdine, Charlie Dees, Nora Moss"
-date: "2026-11-30"
 output: flexdashboard::flex_dashboard
+vertical_layout: scroll
 ---
 
 ```{r setup, include=FALSE, warning=FALSE, echo = FALSE}
@@ -117,8 +117,10 @@ leaflet(superbowls) |>
 # Trends In Ads Over Time {.tabset}
 
 ```{r Functions for plots, warning=FALSE}
+  ### Reading in data
+youtube <- read_csv("data/youtube.csv")
   ### function for facet wrapped plots by product
-           
+  
             plot_trend <- function(data, theme) {
               plot_data <- data %>% 
                 group_by(product, year, brand) %>% 
