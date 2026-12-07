@@ -19,7 +19,3 @@ prices <- tq_get(brands$ticker,
                  to   = end_date)
 
 write_csv(prices, 'data/nyse_prices_since_2000.csv')
-
-
-
-
