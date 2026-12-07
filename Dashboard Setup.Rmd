@@ -42,10 +42,14 @@ ads <- ads %>%
   left_join(dates) %>%
   left_join(brands) %>%
   filter(!is.na(ticker)) %>%
-  mutate(date = ymd(paste0(year, month, day)))
+  mutate(date = ymd(paste0(year, month, day)),
+         friday_before = date - ddays(2),
+         monday_after = date + ddays(1),
+         ticker_year = paste(ticker, year, sep = '_'))
 
-test <- stocks %>%
-  filter()
+stocks_weekend <- stocks %>%
+  filter(date %in% ads$friday_before | date %in% ads$monday_after,
+         paste(symbol, year(date), sep = '_') %in% ads$ticker_year)
   
   
 ```
