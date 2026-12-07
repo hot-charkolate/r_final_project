@@ -35,7 +35,7 @@ youtube <- read_csv("data/youtube.csv")
 
 ### Map
 
-``{r}
+```{r}
 superbowls <- read_excel("super_bowl_coordinates_2000_2026.xlsx")
 ads <- read.csv("data/youtube.csv")
 
@@ -94,7 +94,7 @@ leaflet(superbowls) |>
 
 
 >>>>>>> c0096164a9b5c059f84477c9607524633670fa4d
-``
+```
 
 
 # Trends In Ads Over Time {.tabset}
@@ -341,9 +341,9 @@ subplot(pqo, pq, nrows = 2)
 ```
 
 # Overview/ Introduction
-The Superbowl is the most watched annual sports game in the United States, averaging 127.7 million viewers (ref). While the game itself has drawn in viewers from across the US since its first game in 1967, many viewers now tune in for the notorious extravagant ads aired between plays. These commercials have a disproportionate impacts on the Superbowl, including impacting its location, and time of kickoff (REF), becoming one of the most iconic symbols of this monumental game.
+The Superbowl is the most watched annual sports game in the United States, with 125.6 million viewers in the most recent 2026 game (Associated Press, 2026). While the game itself has drawn in viewers from across the US since its first game in 1967, many viewers now tune in for the notorious extravagant ads aired between plays. These commercials have a disproportionate impacts on the Superbowl, including impacting its location, and time of kickoff (Margaret O’Halloran, 2026), becoming one of the most iconic symbols of this monumental game.
 
-Superbowl ads have increased in their cost, viewers, and altered their tactics over the years to match culture in the US at the time. A one-minute ad that once cost $150,000 in 1968 now costs beween $16 - 18 million (REF)! With that large of an investment, it is important that companies know how typical advertising tactics have performed in the past to maximize future consumer engagement. This project will assess the success of Superbowl commercials between 2000 and 2026 through analyzing their impact on the stock market. In addition, we track changes in tactics used in some of the most popular commercials through history, providing insight into cultural changes in the US. 
+Superbowl ads have increased in their cost, viewers, and altered their tactics over the years to match culture in the US at the time. A 30 second ad that once cost $37,500 in 1967 now costs upwards of $8 million (Langone, 2012)! With that large of an investment, it is important that companies know how typical advertising tactics have performed in the past to maximize future consumer engagement. This project will assess the success of Superbowl commercials between 2000 and 2026 through analyzing their impact on the stock market. In addition, we track changes in tactics used in some of the most popular commercials through history, providing insight into cultural changes in the US. 
 
 # Documentation and Workflow {.tabset}
 
