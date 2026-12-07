@@ -35,7 +35,12 @@ youtube <- read_csv("data/youtube.csv")
 
 ### Map
 
+<<<<<<< HEAD
 ```{r, eval=FALSE}
+=======
+```{r}
+##Read in Data
+>>>>>>> 269c19012459ee664b69ac14c6beaaf8329b3bcd
 superbowls <- read_excel("super_bowl_coordinates_2000_2026.xlsx")
 ads <- read.csv("data/youtube.csv")
 
@@ -49,6 +54,7 @@ categories_by_year <- ads |>
              Animals = sum(animals, na.rm = TRUE),
              `Uses Sex` = sum(use_sex, na.rm = TRUE))
 
+##Combining and cleaning data for map and plots
 map_data <-  superbowls|> 
             inner_join(categories_by_year, by = "year")
 
@@ -57,10 +63,11 @@ plot_data <- map_data |>
                names_to = "category",
                values_to = "count")
 
+##Creating bar plots for each year using purrr
 plots <- map(map_data$year, ~plot_data |>
     filter(year == .x) |>
-    ggplot(aes(x = category, y = count, fill = category)) +
-    scale_fill_brewer(palette = "Greens") +
+    ggplot(aes(x = category, y = count, fill = category, color = "red")) +
+    scale_fill_brewer(palette = "Reds") +
     geom_col() +
     coord_flip() +
     scale_y_continuous(breaks = scales::breaks_width(1)) +
@@ -68,16 +75,15 @@ plots <- map(map_data$year, ~plot_data |>
   title = paste("Super Bowl", as.roman(.x - 1966), "Ads"),
   subtitle = .x,
   x = NULL,
-  y = "Number of Ads"
-) +
+  y = "Number of Ads") +
 theme_minimal() +
-theme(
-  legend.position = "none",
-  plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
-  plot.subtitle = element_text(size = 12, color = "gray40", hjust = 0.5),
-  panel.grid.minor = element_blank(),
-  panel.grid.major.y = element_blank()))
+theme( legend.position = "none",
+       plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
+       plot.subtitle = element_text(size = 12, color = "gray40", hjust = 0.5),
+       panel.grid.minor = element_blank(),
+       panel.grid.major.y = element_blank()))
 
+## Creating map with nested plots in popups
 leaflet(superbowls) |>
   addTiles() |>
   addMarkers(lng = ~longitude,
@@ -86,8 +92,11 @@ leaflet(superbowls) |>
            clusterOptions = markerClusterOptions(
              spiderfyOnMaxZoom = TRUE,
              zoomToBoundsOnClick = TRUE))
+<<<<<<< HEAD
              zoomToBoundsOnClick = TRUE))
 
+=======
+>>>>>>> 269c19012459ee664b69ac14c6beaaf8329b3bcd
 ```
 
 
