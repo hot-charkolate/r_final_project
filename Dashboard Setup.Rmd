@@ -2,7 +2,9 @@
 title: "Dashboard Setup"
 author: "Levi Burdine"
 date: "2026-11-30"
-output: flexdashboard::flex_dashboard
+output:
+  flexdashboard::flex_dashboard:
+    vertical_layout: scroll
 ---
 
 ```{r setup, include=FALSE, warning=FALSE, echo = FALSE}
@@ -35,12 +37,11 @@ youtube <- read_csv("data/youtube.csv")
 
 ### Map
 
-<<<<<<< HEAD
+
 ```{r, eval=FALSE}
 =======
 ```{r}
 ##Read in Data
->>>>>>> 269c19012459ee664b69ac14c6beaaf8329b3bcd
 superbowls <- read_excel("super_bowl_coordinates_2000_2026.xlsx")
 ads <- read.csv("data/youtube.csv")
 
@@ -92,12 +93,10 @@ leaflet(superbowls) |>
            clusterOptions = markerClusterOptions(
              spiderfyOnMaxZoom = TRUE,
              zoomToBoundsOnClick = TRUE))
-<<<<<<< HEAD
-             zoomToBoundsOnClick = TRUE))
+             zoomToBoundsOnClick = TRUE
 
-=======
->>>>>>> 269c19012459ee664b69ac14c6beaaf8329b3bcd
 ```
+
 
 
 # Trends In Ads Over Time {.tabset}
@@ -271,12 +270,11 @@ subplot(counts_plot, counts_overall, nrows = 2)
  subplot(ggplotly(duration), ggplotly(overall_dur), nrows = 2)
 ```
 
-### Advertising tactics over time
 
 
-#### Use of Animals
+### Use of Animals
 
-```{r}
+```{r, fig.height=18, fig.width=5}
    ### Rename columns to fit plot better 
     youtube <- youtube %>% rename(sex = "use_sex", 
                                   Quick_Product_Placement = "show_product_quickly")
@@ -284,13 +282,15 @@ subplot(counts_plot, counts_overall, nrows = 2)
 pao <- overall_trend(youtube, "animals")            
 pa <- plot_trend(youtube, "animals")
 
-subplot(pao, pa, nrows = 2)    
+subplot(pao, pa, nrows = 2)  
             
 ```
 
-#### Use of Humor
 
-```{r, fig.height=10, fig.width=5}
+
+### Humor
+
+```{r, fig.height=18, fig.width=5}
 pfo <- overall_trend(youtube, "funny")
 pf <- plot_trend(youtube, "funny")
     
@@ -298,9 +298,9 @@ subplot(pfo, pf, nrows = 2)
 ```
 
 
-#### Use of Patriatism 
+### Patriatism 
 
-```{r}
+```{r, fig.height=18, fig.width=5}
 ppo <- overall_trend(youtube, "patriotic")
 pp <- plot_trend(youtube, "patriotic")
  
@@ -308,9 +308,9 @@ subplot(ppo, pp, nrows = 2)
 ```
 
 
-#### Use of Celebrities
+### Use of Celebrities
 
-```{r}
+```{r, fig.height=18, fig.width=5}
 pco <- overall_trend(youtube, "celebrity")
 pc <- plot_trend(youtube, "celebrity")
 
@@ -318,9 +318,9 @@ subplot(pco, pc, nrows = 2)
 ```
 
 
-#### Use of Danger
+### Danger
 
-```{r}
+```{r, fig.height=18, fig.width=5}
 pdo <- overall_trend(youtube, "danger") 
 pd <- plot_trend(youtube, "danger")
   
@@ -328,25 +328,25 @@ subplot(pdo, pd, nrows = 2)
 ```
 
 
-#### Use of Sex 
+### Sex 
 
-```{r}
+```{r, fig.height=18, fig.width=5}
 pso <- overall_trend(youtube, "sex")
 ps <- plot_trend(youtube, "sex")
 
 subplot(pso, ps, nrows = 2)    
 ```
 
-#### Quick Product Placement
+### Quick Product Placement
 
-```{r}
+```{r, fig.height=18, fig.width=5}
 pqo <- overall_trend(youtube, "Quick_Product_Placement")
 pq <- plot_trend(youtube, "Quick_Product_Placement")
 
 subplot(pqo, pq, nrows = 2)   
 ```
 
-# Inputs {.sidebar}
+
 -------------------------------------
 # Overview/ Introduction
 
