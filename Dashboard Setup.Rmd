@@ -116,7 +116,11 @@ leaflet(superbowls) |>
 
 
 
-# Trends In Ads Over Time {.tabset}
+
+
+# Trends In Ads Over Time {.tabset} 
+
+
 
 ```{r Functions for plots, warning=FALSE}
   ### Reading in data
@@ -176,12 +180,12 @@ youtube <- read_csv("data/youtube.csv")
           
 ```
 
-Column {.tabset}
+ Column {.tabset}
 -------------------------------------
 
 ### Abundance of Ads Over Time
 
-```{r}
+```{r, fig.height=19, fig.width=7}
   youtube_count <- youtube %>% group_by(product, year, brand) %>% 
   mutate("count" = n())
 
@@ -239,13 +243,14 @@ counts_overall <- ggplot(
   )
 
 
-subplot(counts_plot, counts_overall, nrows = 2) 
+subplot(counts_overall, counts_plot, nrows = 2) 
   
 ```
  
 ### Duration of Ads Over Time
 
-```{r}
+
+```{r, fig.height=18, fig.width=7}
  duration <- ggplot(youtube, aes(x = year, y = duration_seconds)) + 
       geom_point(alpha = 0.5, aes(color = brand)) +
       geom_smooth(se = FALSE) + 
@@ -286,14 +291,17 @@ subplot(counts_plot, counts_overall, nrows = 2)
         title = "Trends in Superbowl Ad Duration")
     
   
- subplot(ggplotly(duration), ggplotly(overall_dur), nrows = 2)
+ subplot(ggplotly(overall_dur), ggplotly(duration), nrows = 2)
 ```
 
+# Advertisement Tactics
 
+Column {.tabset}
+-------------------------------------
 
-### Use of Animals
+### Animals
 
-```{r, fig.height=18, fig.width=5}
+```{r, fig.height=18, fig.width=7}
    ### Rename columns to fit plot better 
     youtube <- youtube %>% rename(sex = "use_sex", 
                                   Quick_Product_Placement = "show_product_quickly")
@@ -306,10 +314,9 @@ subplot(pao, pa, nrows = 2)
 ```
 
 
-
 ### Humor
 
-```{r, fig.height=18, fig.width=5}
+```{r, fig.height=18, fig.width=7}
 pfo <- overall_trend(youtube, "funny")
 pf <- plot_trend(youtube, "funny")
     
@@ -319,7 +326,7 @@ subplot(pfo, pf, nrows = 2)
 
 ### Patriatism 
 
-```{r, fig.height=18, fig.width=5}
+```{r, fig.height=18, fig.width=7}
 ppo <- overall_trend(youtube, "patriotic")
 pp <- plot_trend(youtube, "patriotic")
  
@@ -329,7 +336,7 @@ subplot(ppo, pp, nrows = 2)
 
 ### Use of Celebrities
 
-```{r, fig.height=18, fig.width=5}
+```{r, fig.height=18, fig.width=7}
 pco <- overall_trend(youtube, "celebrity")
 pc <- plot_trend(youtube, "celebrity")
 
@@ -339,7 +346,7 @@ subplot(pco, pc, nrows = 2)
 
 ### Danger
 
-```{r, fig.height=18, fig.width=5}
+```{r, fig.height=18, fig.width=7}
 pdo <- overall_trend(youtube, "danger") 
 pd <- plot_trend(youtube, "danger")
   
@@ -349,7 +356,7 @@ subplot(pdo, pd, nrows = 2)
 
 ### Sex 
 
-```{r, fig.height=18, fig.width=5}
+```{r, fig.height=18, fig.width=7}
 pso <- overall_trend(youtube, "sex")
 ps <- plot_trend(youtube, "sex")
 
@@ -358,7 +365,7 @@ subplot(pso, ps, nrows = 2)
 
 ### Quick Product Placement
 
-```{r, fig.height=18, fig.width=5}
+```{r, fig.height=18, fig.width=7}
 pqo <- overall_trend(youtube, "Quick_Product_Placement")
 pq <- plot_trend(youtube, "Quick_Product_Placement")
 
