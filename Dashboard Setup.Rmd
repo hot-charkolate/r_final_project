@@ -1,9 +1,24 @@
 ---
 title: "Dashboard Setup"
 author: "Levi Burdine, Charlie Dees, Nora Moss"
-output: 
+output:
   flexdashboard::flex_dashboard:
     vertical_layout: scroll
+    theme:
+      version: 5
+      bg: "#FFFFFF"
+      fg: "#013369"
+      primary: "#D50A0A"
+      navbar-bg: "#013369"
+      navbar-fg: "#FFFFFF"
+      base_font:
+        google: Lato
+      heading_font:
+        google: Oswald
+      code_font:
+        google: 
+          family: JetBrains Mono
+          local: false
 ---
 
 ```{r setup, include=FALSE, warning=FALSE, echo = FALSE}
