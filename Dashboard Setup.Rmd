@@ -124,13 +124,13 @@ leaflet(superbowls) |>
            clusterOptions = markerClusterOptions(
              spiderfyOnMaxZoom = TRUE,
              zoomToBoundsOnClick = TRUE))
-             zoomToBoundsOnClick = TRUE
 
 ```
 
 
-
 # Trends In Ads Over Time {.tabset} 
+
+
 
 ```{r Functions for plots, warning=FALSE}
   ### Reading in data
