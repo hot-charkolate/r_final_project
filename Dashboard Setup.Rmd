@@ -5,7 +5,7 @@ output:
   flexdashboard::flex_dashboard:
     vertical_layout: scroll
     theme:
-      version: 5
+      version: 4
       bg: "#FFFFFF"
       fg: "#013369"
       primary: "#D50A0A"
@@ -44,7 +44,7 @@ Sidebar {.sidebar}
 ### Introduction
 The Superbowl is the most watched annual sports game in the United States, with 125.6 million viewers in the most recent 2026 game (Associated Press, 2026). While the game itself has drawn in viewers from across the US since its first game in 1967, many viewers now tune in for the notorious extravagant ads aired between plays. These commercials have a disproportionate impacts on the Superbowl, including impacting its location, and time of kickoff (Margaret O’Halloran, 2026), becoming one of the most iconic symbols of this monumental game.
 
-Superbowl ads have increased in their cost, viewers, and altered their tactics over the years to match culture in the US at the time. A 30 second ad that once cost $37,500 in 1967 now costs upwards of $8 million (Langone, 2012)! With that large of an investment, it is important that companies know how typical advertising tactics have performed in the past to maximize future consumer engagement. This project will assess the success of Superbowl commercials between 2000 and 2026 through analyzing their impact on the stock market. In addition, we track changes in tactics used in some of the most popular commercials through history, providing insight into cultural changes in the US.
+Superbowl ads have increased in their cost, viewers, and altered their tactics over the years to match culture in the US at the time. A 30 second ad that once cost $37,500 in 1967 now costs upwards of $8 million (Langone, 2012)! With that large of an investment, it is important that companies know how typical advertising tactics have performed in the past to maximize future consumer engagement. This project will assess the success of Superbowl commercials between 2000 and 2026 through analyzing their impact on the stock market utilizing a dataset provided by FiveThirtyEight. In addition, we track changes in tactics used in some of the most popular commercials through history, providing insight into cultural changes in the US.
 
 # Stock Market {.tabset}
 ### Stock market
@@ -135,7 +135,7 @@ leaflet(superbowls) |>
 
 # Trends In Ads Over Time {.tabset} 
 
-
+## Function theme plots 
 
 ```{r Functions for plots, warning=FALSE}
   ### Reading in data
@@ -148,7 +148,7 @@ youtube <- read_csv("data/youtube.csv")
                 summarise(count = sum(.data[[theme]], na.rm = TRUE), .groups = "drop") 
               
               plot <- ggplot(plot_data, aes(x = year, y = count)) + 
-                geom_point(alpha = 0.7, aes(color = brand)) + 
+                geom_jitter(alpha = 0.7, aes(color = brand)) + 
                 geom_smooth() + 
                 facet_wrap(~ product, nrow = 4, ncol = 3) +
                 theme_classic(base_size = 15, base_family = "serif") +
@@ -175,7 +175,7 @@ youtube <- read_csv("data/youtube.csv")
                 summarise(count = sum(.data[[theme]], na.rm = TRUE), .groups = "drop") 
               
               overall_plot <- ggplot(plot_data, aes(x = year, y = count)) + 
-                geom_point(alpha = 0.7, aes(color = brand)) + 
+                geom_jitter(alpha = 0.7, aes(color = brand)) + 
                 geom_smooth() + 
                 theme_classic(base_size = 15, base_family = "serif") +
                 theme(
@@ -200,13 +200,13 @@ youtube <- read_csv("data/youtube.csv")
 
 ### Abundance of Ads Over Time
 
-```{r, fig.height=19, fig.width=7}
+```{r, fig.height=18, fig.width=7}
   youtube_count <- youtube %>% group_by(product, year, brand) %>% 
   mutate("count" = n())
 
 # plot by product and brand
  counts <- ggplot(youtube_count, aes(x = year, y = count)) +
-    geom_point(alpha = 0.5, aes(color = brand)) + 
+    geom_jitter(alpha = 0.5, aes(color = brand)) + 
     geom_smooth(se = F) +
     facet_wrap(~ product) +
     theme_classic(base_size = 15, base_family = "serif") +
@@ -267,7 +267,7 @@ subplot(counts_overall, counts_plot, nrows = 2)
 
 ```{r, fig.height=18, fig.width=7}
  duration <- ggplot(youtube, aes(x = year, y = duration_seconds)) + 
-      geom_point(alpha = 0.5, aes(color = brand)) +
+      geom_jitter(alpha = 0.5, aes(color = brand)) +
       geom_smooth(se = FALSE) + 
       facet_wrap(~ product, nrow = 4, ncol = 3) +
       geom_hline(
@@ -339,7 +339,7 @@ subplot(pfo, pf, nrows = 2)
 ```
 
 
-### Patriatism 
+### Patriotism 
 
 ```{r, fig.height=18, fig.width=7}
 ppo <- overall_trend(youtube, "patriotic")
@@ -410,6 +410,6 @@ Margaret O’Halloran. (2026, March 25). ‘I’m just watching for the commerci
 
 Superbowl-Ads.Com Video Archive. Retrieved December 9, 2026, from https://www.superbowl-ads.com
 
-Theming flexdashboard. (2025). Github.Io. https://rstudio.github.io/flexdashboard/articles/theme.htmlUsing flexdashboard. (n.d.). 
+Theming flexdashboard. (2025). Github.Io. https://rstudio.github.io/flexdashboard/articles/theme.html Using flexdashboard. (n.d.). 
 
 Rstudio.Github.Io. Retrieved December 7, 2026, from https://rstudio.github.io/flexdashboard/articles/using.html
