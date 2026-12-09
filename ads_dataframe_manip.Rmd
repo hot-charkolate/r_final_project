@@ -8,8 +8,6 @@ output: html_document
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 
-# test
-
 ```
 
 
@@ -45,10 +43,6 @@ library(tuber)
 library(rvest)
 library(httr)
 
-# Remember to keep this key private
-
-api_key = 'AIzaSyBt0wrDpL29578RK6KgaDsr-vnRVVHHP6k'
-
 # Youtube IDs follow the 'v=' portion of the video URL
 
 all_ids <- ads$youtube_url %>% 
@@ -56,7 +50,7 @@ all_ids <- ads$youtube_url %>%
   str_remove('\\?v=') %>% 
   str_subset('NA', negate = TRUE)
 
-api_key <- 'AIzaSyBt0wrDpL29578RK6KgaDsr-vnRVVHHP6k' 
+api_key <- 'OUR_KEY_IS_PRIVATE'
 
 get_youtube_data <- function(ids_in, 
                              query_type = 'statistics'){

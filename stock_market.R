@@ -7,14 +7,14 @@ library(tidyquant)
 library(yfR)
 library(tidyverse)
 
-start_date <- as.Date("2000-01-01")
+start_date <- as.Date('2000-01-01')
 end_date   <- Sys.Date()
 
 brands <- read_csv('data/nyse_brand_tickers.csv') %>%
   filter(!is.na(ticker))
 
 prices <- tq_get(brands$ticker,
-                 get  = "stock.prices",
+                 get  = 'stock.prices',
                  from = start_date,
                  to   = end_date)
 
