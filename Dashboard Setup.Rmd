@@ -1,8 +1,24 @@
 ---
 title: "Dashboard Setup"
 author: "Levi Burdine, Charlie Dees, Nora Moss"
-output: flexdashboard::flex_dashboard
-vertical_layout: scroll
+output:
+  flexdashboard::flex_dashboard:
+    vertical_layout: scroll
+    theme:
+      version: 5
+      bg: "#FFFFFF"
+      fg: "#013369"
+      primary: "#D50A0A"
+      navbar-bg: "#013369"
+      navbar-fg: "#FFFFFF"
+      base_font:
+        google: Lato
+      heading_font:
+        google: Oswald
+      code_font:
+        google: 
+          family: JetBrains Mono
+          local: false
 ---
 
 ```{r setup, include=FALSE, warning=FALSE, echo = FALSE}
@@ -23,8 +39,9 @@ knitr::opts_chunk$set(
 ```
 
 Sidebar {.sidebar}
-=====================================
-### Overview/ Introduction
+===================================
+
+### Introduction
 The Superbowl is the most watched annual sports game in the United States, with 125.6 million viewers in the most recent 2026 game (Associated Press, 2026). While the game itself has drawn in viewers from across the US since its first game in 1967, many viewers now tune in for the notorious extravagant ads aired between plays. These commercials have a disproportionate impacts on the Superbowl, including impacting its location, and time of kickoff (Margaret O’Halloran, 2026), becoming one of the most iconic symbols of this monumental game.
 
 Superbowl ads have increased in their cost, viewers, and altered their tactics over the years to match culture in the US at the time. A 30 second ad that once cost $37,500 in 1967 now costs upwards of $8 million (Langone, 2012)! With that large of an investment, it is important that companies know how typical advertising tactics have performed in the past to maximize future consumer engagement. This project will assess the success of Superbowl commercials between 2000 and 2026 through analyzing their impact on the stock market. In addition, we track changes in tactics used in some of the most popular commercials through history, providing insight into cultural changes in the US.
@@ -58,7 +75,8 @@ stocks_weekend <- stocks %>%
 
 ### Map
 
-```{r}
+
+```{r, eval=FALSE}
 ##Read in Data
 superbowls <- read_excel("super_bowl_coordinates_2000_2026.xlsx")
 ads <- read.csv("data/youtube.csv")
@@ -111,10 +129,17 @@ leaflet(superbowls) |>
            clusterOptions = markerClusterOptions(
              spiderfyOnMaxZoom = TRUE,
              zoomToBoundsOnClick = TRUE))
+             zoomToBoundsOnClick = TRUE
+
 ```
 
 
-# Trends In Ads Over Time {.tabset}
+
+
+
+# Trends In Ads Over Time {.tabset} 
+
+
 
 ```{r Functions for plots, warning=FALSE}
   ### Reading in data
@@ -174,12 +199,12 @@ youtube <- read_csv("data/youtube.csv")
           
 ```
 
-Column {.tabset}
+ Column {.tabset}
 -------------------------------------
 
 ### Abundance of Ads Over Time
 
-```{r}
+```{r, fig.height=19, fig.width=7}
   youtube_count <- youtube %>% group_by(product, year, brand) %>% 
   mutate("count" = n())
 
@@ -192,7 +217,7 @@ Column {.tabset}
     theme(plot.title = element_text(hjust = 0.5, face = "bold", 
                                     size = 20), 
           axis.title = element_text(size = 18), 
-          legend.position = "none") +
+          legend.position = "right") +
     labs(
       x = " Year", 
       y = "Number of Ads", 
@@ -226,7 +251,7 @@ counts_overall <- ggplot(
       size = 20
     ),
     axis.title = element_text(size = 18),
-    axis.text.x = element_text(angle = 45, hjust = 1),
+    axis.text.x = element_text(hjust = 1),
     legend.position = "right"
   ) +
   labs(
@@ -237,13 +262,14 @@ counts_overall <- ggplot(
   )
 
 
-subplot(counts_plot, counts_overall, nrows = 2) 
+subplot(counts_overall, counts_plot, nrows = 2) 
   
 ```
  
 ### Duration of Ads Over Time
 
-```{r}
+
+```{r, fig.height=18, fig.width=7}
  duration <- ggplot(youtube, aes(x = year, y = duration_seconds)) + 
       geom_point(alpha = 0.5, aes(color = brand)) +
       geom_smooth(se = FALSE) + 
@@ -284,12 +310,17 @@ subplot(counts_plot, counts_overall, nrows = 2)
         title = "Trends in Superbowl Ad Duration")
     
   
- subplot(ggplotly(duration), ggplotly(overall_dur), nrows = 2)
+ subplot(ggplotly(overall_dur), ggplotly(duration), nrows = 2)
 ```
 
-### Use of Animals
+# Advertisement Tactics
 
-```{r}
+Column {.tabset}
+-------------------------------------
+
+### Animals
+
+```{r, fig.height=18, fig.width=7}
    ### Rename columns to fit plot better 
     youtube <- youtube %>% rename(sex = "use_sex", 
                                   Quick_Product_Placement = "show_product_quickly")
@@ -297,13 +328,14 @@ subplot(counts_plot, counts_overall, nrows = 2)
 pao <- overall_trend(youtube, "animals")            
 pa <- plot_trend(youtube, "animals")
 
-subplot(pao, pa, nrows = 2)    
+subplot(pao, pa, nrows = 2)  
             
 ```
 
-### Use of Humor
 
-```{r, fig.height=10, fig.width=5}
+### Humor
+
+```{r, fig.height=18, fig.width=7}
 pfo <- overall_trend(youtube, "funny")
 pf <- plot_trend(youtube, "funny")
     
@@ -311,9 +343,9 @@ subplot(pfo, pf, nrows = 2)
 ```
 
 
-### Use of Patriatism 
+### Patriatism 
 
-```{r}
+```{r, fig.height=18, fig.width=7}
 ppo <- overall_trend(youtube, "patriotic")
 pp <- plot_trend(youtube, "patriotic")
  
@@ -323,7 +355,7 @@ subplot(ppo, pp, nrows = 2)
 
 ### Use of Celebrities
 
-```{r}
+```{r, fig.height=18, fig.width=7}
 pco <- overall_trend(youtube, "celebrity")
 pc <- plot_trend(youtube, "celebrity")
 
@@ -331,9 +363,9 @@ subplot(pco, pc, nrows = 2)
 ```
 
 
-### Use of Danger
+### Danger
 
-```{r}
+```{r, fig.height=18, fig.width=7}
 pdo <- overall_trend(youtube, "danger") 
 pd <- plot_trend(youtube, "danger")
   
@@ -341,9 +373,9 @@ subplot(pdo, pd, nrows = 2)
 ```
 
 
-### Use of Sex 
+### Sex 
 
-```{r}
+```{r, fig.height=18, fig.width=7}
 pso <- overall_trend(youtube, "sex")
 ps <- plot_trend(youtube, "sex")
 
@@ -352,7 +384,7 @@ subplot(pso, ps, nrows = 2)
 
 ### Quick Product Placement
 
-```{r}
+```{r, fig.height=18, fig.width=7}
 pqo <- overall_trend(youtube, "Quick_Product_Placement")
 pq <- plot_trend(youtube, "Quick_Product_Placement")
 
@@ -360,7 +392,14 @@ subplot(pqo, pq, nrows = 2)
 ```
 
 
-# Documentation and Workflow {.tabset}
+# Documentation  {.tabset}
 
+Column 
+-------------------------------------
 
-# Sources 
+### Workflow
+
+Column 
+-------------------------------------
+
+### Sources 
