@@ -442,11 +442,18 @@ Column
 
 ### Sources 
 
-Appelhans, T., & Detsch, F. (2021). leafpop: Include tables, images and graphs in Leaflet pop-ups (Version 0.1.0) [R package]. https://doi.org/10.32614/CRAN.package.leafpop
+Appelhans T, Detsch F (2021). _leafpop: Include Tables, Images and
+Graphs in Leaflet Pop-Ups_. doi:10.32614/CRAN.package.leafpop
+<https://doi.org/10.32614/CRAN.package.leafpop>, R package version
+0.1.0, <https://CRAN.R-project.org/package=leafpop>.
 
 Associated Press. (2026, February 20). Nielsen revises super bowl LX final rating to 125.6 million viewers. NFL. https://www.nfl.com/news/nielsen-revises-super-bowl-final-rating-to-125-million-viewers
 
-Cheng, J., Schloerke, B., Karambelkar, B., Xie, Y., & Aden-Buie, G. (2025). leaflet: Create interactive web maps with the JavaScript 'Leaflet' library (Version 2.2.3) [R package]. https://doi.org/10.32614/CRAN.package.leaflet
+Cheng J, Schloerke B, Karambelkar B, Xie Y, Aden-Buie G (2025).
+_leaflet: Create Interactive Web Maps with the JavaScript 'Leaflet'
+Library_. doi:10.32614/CRAN.package.leaflet
+<https://doi.org/10.32614/CRAN.package.leaflet>, R package version
+2.2.3, <https://CRAN.R-project.org/package=leaflet>.
 
 FiveThirtyEight. (2022, December 3). Super bowl ADS. GitHub.\
 https://github.com/fivethirtyeight/superbowl-ads
@@ -460,3 +467,10 @@ Superbowl-Ads.Com Video Archive. Retrieved December 9, 2026, from https://www.su
 Theming flexdashboard. (2025). Github.Io. https://rstudio.github.io/flexdashboard/articles/theme.html Using flexdashboard. (n.d.). 
 
 Rstudio.Github.Io. Retrieved December 7, 2026, from https://rstudio.github.io/flexdashboard/articles/using.html
+
+Wickham H, Averick M, Bryan J, Chang W, McGowan LD, François R,
+Grolemund G, Hayes A, Henry L, Hester J, Kuhn M, Pedersen TL, Miller E,
+Bache SM, Müller K, Ooms J, Robinson D, Seidel DP, Spinu V, Takahashi K,
+Vaughan D, Wilke C, Woo K, Yutani H (2019). “Welcome to the tidyverse.”
+_Journal of Open Source Software_, *4*(43), 1686.
+doi:10.21105/joss.01686 <https://doi.org/10.21105/joss.01686>.
