@@ -399,3 +399,17 @@ Column
 -------------------------------------
 
 ### Sources 
+
+Associated Press. (2026, February 20). Nielsen revises super bowl LX final rating to 125.6 million viewers. NFL. https://www.nfl.com/news/nielsen-revises-super-bowl-final-rating-to-125-million-viewers
+
+FiveThirtyEight. (2022, December 3). Super bowl ADS. GitHub. https://github.com/fivethirtyeight/superbowl-ads
+
+Langone, A. D. (2012). Lo spettatore. Breve antologia di scrittori siriani. Con CD Audio. Ad Meter.
+
+Margaret O’Halloran. (2026, March 25). ‘I’m just watching for the commercials’: The politics and history behind super bowl ADS. The Barnard Bulletin. https://www.thebarnardbulletin.com/post/i-m-just-watching-for-the-commercials-the-politics-and-history-behind-super-bowl-adsSuperbowl-ads.com video archive. (n.d.). 
+
+Superbowl-Ads.Com Video Archive. Retrieved December 9, 2026, from https://www.superbowl-ads.com
+
+Theming flexdashboard. (2025). Github.Io. https://rstudio.github.io/flexdashboard/articles/theme.htmlUsing flexdashboard. (n.d.). 
+
+Rstudio.Github.Io. Retrieved December 7, 2026, from https://rstudio.github.io/flexdashboard/articles/using.html
