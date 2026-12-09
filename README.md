@@ -1,4 +1,5 @@
 Super Bowl Ads
+
 Authors: Levi Burdine, Charlie Dees, Nora Moss
 
 Final project for R Programming for Researchers, Fall 2026.  
