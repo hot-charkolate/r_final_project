@@ -158,17 +158,24 @@ leaflet(superbowls) |>
            clusterOptions = markerClusterOptions(
              spiderfyOnMaxZoom = TRUE,
              zoomToBoundsOnClick = TRUE))
-             zoomToBoundsOnClick = TRUE
 
 ```
-
 
 
 # Trends In Ads Over Time {.tabset} 
 
 
+<<<<<<< HEAD
 ## Function theme plots 
 
+=======
+
+
+
+## Function theme plots 
+
+
+>>>>>>> f25906bdc19c668830c4ed1ad0e8b6cc185ed792
 ```{r Functions for plots, warning=FALSE}
   ### Reading in data
 youtube <- read_csv("data/youtube.csv")
@@ -435,14 +442,28 @@ Column
 
 ### Workflow
 
+**Data Acquisition and Cleaning**
+
+The original Super Bowl advertisement dataset and code for retrieving YouTube video information were obtained from a previous TidyTuesday project. The dataset was expanded to include advertisements from 2022–2026, as well as additional advertisements from technology and artificial intelligence companies. Each newly added advertisement was manually reviewed and coded using the same seven advertisement characteristics established in the original TidyTuesday dataset to maintain consistency. The original code was adapted to retrieve video information through the YouTube Data API, with additional code written to extract video duration and convert it into seconds. Video information was then joined with the expanded advertisement dataset using unique YouTube video IDs. Likes and dislikes were excluded from our analysis because many advertisements were reuploads, making engagement metrics difficult to compare across years, and YouTube removed publicly visible dislike counts in late 2021.
+
+**Mapping Super Bowl Advertisements by Category**
+
+The locations of Super Bowl stadiums were added to an interactive leaflet map using longitude and latitude coordinates. Advertisement data were summarized by year to determine the number of ads featuring each of the seven advertisement categories and joined with the stadium location data. Individual bar plots per year were created for each Super Bowl using ggplot2 and the map() function from purrr. These plots were embedded into interactive map popups using popupGraph() from the leafpop package, allowing users to explore advertisement characteristics by clicking on stadium markers. Marker clustering was used to accommodate overlapping locations where multiple Super Bowls were hosted at the same stadium.
+
+
 Column 
 -------------------------------------
 
 ### Sources 
 
+Appelhans, T., & Detsch, F. (2021). leafpop: Include tables, images and graphs in Leaflet pop-ups (Version 0.1.0) [R package]. https://doi.org/10.32614/CRAN.package.leafpop
+
 Associated Press. (2026, February 20). Nielsen revises super bowl LX final rating to 125.6 million viewers. NFL. https://www.nfl.com/news/nielsen-revises-super-bowl-final-rating-to-125-million-viewers
 
-FiveThirtyEight. (2022, December 3). Super bowl ADS. GitHub. https://github.com/fivethirtyeight/superbowl-ads
+Cheng, J., Schloerke, B., Karambelkar, B., Xie, Y., & Aden-Buie, G. (2025). leaflet: Create interactive web maps with the JavaScript 'Leaflet' library (Version 2.2.3) [R package]. https://doi.org/10.32614/CRAN.package.leaflet
+
+FiveThirtyEight. (2022, December 3). Super bowl ADS. GitHub.\
+https://github.com/fivethirtyeight/superbowl-ads
 
 Langone, A. D. (2012). Lo spettatore. Breve antologia di scrittori siriani. Con CD Audio. Ad Meter.
 
