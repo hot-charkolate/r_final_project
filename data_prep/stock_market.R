@@ -10,7 +10,7 @@ library(tidyverse)
 start_date <- as.Date('2000-01-01')
 end_date   <- Sys.Date()
 
-brands <- read_csv('data/nyse_brand_tickers.csv') %>%
+brands <- read_csv('../data/nyse_brand_tickers.csv') %>%
   filter(!is.na(ticker))
 
 prices <- tq_get(brands$ticker,
@@ -18,4 +18,4 @@ prices <- tq_get(brands$ticker,
                  from = start_date,
                  to   = end_date)
 
-write_csv(prices, 'data/nyse_prices_since_2000.csv')
+#write_csv(prices, '../data/nyse_prices_since_2000.csv')

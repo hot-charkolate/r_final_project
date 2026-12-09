@@ -4,7 +4,7 @@ library(rvest)
 library(httr)
 library(readxl)
 
-ads <- read_xlsx('data/superbowl_ads_new.xlsx')
+ads <- read_xlsx('../data/superbowl_ads_new.xlsx')
 
 all_ids <- raw_data$youtube_url %>% 
   str_remove_all('https://www.youtube.com/watch') %>% 
@@ -126,7 +126,7 @@ all_youtube <- ads %>%
   left_join(combo_vid) %>% 
   mutate(across(view_count:comment_count, as.integer)) 
 
-write_csv(all_youtube, 'youtube.csv')
+#write_csv(all_youtube, '../data/youtube.csv')
 
 all_youtube %>% 
   glimpse()
