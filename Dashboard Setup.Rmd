@@ -32,6 +32,7 @@ library(leafpop)
 library(DT)
 library(flexdashboard)
 library(scales)
+library(forcats)
 knitr::opts_chunk$set(
   echo = FALSE,
   warning = FALSE,
@@ -165,14 +166,23 @@ leaflet(superbowls) |>
 
 # Trends In Ads Over Time {.tabset} 
 
-<<<<<<< HEAD
+
 ## Function theme plots 
 
-=======
->>>>>>> 1fe742339fd1f2cbc6a8fa3fe00e727410c14d76
 ```{r Functions for plots, warning=FALSE}
   ### Reading in data
 youtube <- read_csv("data/youtube.csv")
+
+  ### Rename columns to fit plot better 
+    youtube <- youtube %>% rename(sex = "use_sex", 
+                                  Quick_Product_Placement = "show_product_quickly")
+
+  ### arrange plots by date of first appearance
+
+  youtube <- youtube %>% group_by(product, year) %>% 
+    mutate(first_year = min(year)) %>% ungroup() %>% 
+  mutate(product = reorder(product, first_year, FUN = min))
+  
   ### function for facet wrapped plots by product
   
             plot_trend <- function(data, theme) {
@@ -233,13 +243,13 @@ youtube <- read_csv("data/youtube.csv")
 
 ### Abundance of Ads Over Time
 
-```{r, fig.height=18, fig.width=7}
+```{r, fig.height=18, fig.width=100}
   youtube_count <- youtube %>% group_by(product, year, brand) %>% 
   mutate("count" = n())
 
 # plot by product and brand
  counts <- ggplot(youtube_count, aes(x = year, y = count)) +
-    geom_jitter(alpha = 0.5, aes(color = brand)) + 
+    geom_point(alpha = 0.5, aes(color = brand)) + 
     geom_smooth(se = F) +
     facet_wrap(~ product) +
     theme_classic(base_size = 15, base_family = "serif") +
@@ -298,9 +308,9 @@ subplot(counts_overall, counts_plot, nrows = 2)
 ### Duration of Ads Over Time
 
 
-```{r, fig.height=18, fig.width=7}
+```{r, fig.height=18, fig.width = 100}
  duration <- ggplot(youtube, aes(x = year, y = duration_seconds)) + 
-      geom_jitter(alpha = 0.5, aes(color = brand)) +
+      geom_point(alpha = 0.5, aes(color = brand)) +
       geom_smooth(se = FALSE) + 
       facet_wrap(~ product, nrow = 4, ncol = 3) +
       geom_hline(
@@ -350,9 +360,6 @@ Column {.tabset}
 ### Animals
 
 ```{r, fig.height=18, fig.width=7}
-   ### Rename columns to fit plot better 
-    youtube <- youtube %>% rename(sex = "use_sex", 
-                                  Quick_Product_Placement = "show_product_quickly")
       
 pao <- overall_trend(youtube, "animals")            
 pa <- plot_trend(youtube, "animals")
