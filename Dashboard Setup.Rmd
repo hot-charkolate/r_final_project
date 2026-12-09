@@ -104,7 +104,6 @@ subplot(ggplotly(p), titleX = T, titleY = T)
 
 ### Map
 
-
 ```{r, eval=FALSE}
 ##Read in Data
 superbowls <- read_excel("super_bowl_coordinates_2000_2026.xlsx")
@@ -164,11 +163,7 @@ leaflet(superbowls) |>
 
 
 
-
-
 # Trends In Ads Over Time {.tabset} 
-
-
 
 ```{r Functions for plots, warning=FALSE}
   ### Reading in data
