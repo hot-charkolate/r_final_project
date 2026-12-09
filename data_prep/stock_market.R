@@ -1,10 +1,7 @@
 # Author: Charlie Dees
 # Date: Dec 7, 2026
-# Historical daily prices from Yahoo Finance, 2000 onward
-# Selecting a few tickers using tidyquant
 
 library(tidyquant)
-library(yfR)
 library(tidyverse)
 
 start_date <- as.Date('2000-01-01')
