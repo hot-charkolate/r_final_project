@@ -436,7 +436,7 @@ subplot(ppo, pp, nrows = 2)
 ```
 
 
-### Use of Celebrities
+### Celebrities
 
 ```{r, fig.height=18, fig.width=7}
 pco <- overall_trend(youtube, "celebrity")
