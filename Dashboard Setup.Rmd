@@ -99,39 +99,49 @@ subplot(ggplotly(p), titleX = T, titleY = T)
 
 ### Change in selected stock prices over Super Bowl weekend (NYSE)
 
-```{r, fig.height = 10}
+```{r, fig.height = 12}
 
 stocks_weekend <- stocks %>%
   filter(date %in% ads$friday_before | date %in% ads$monday_after,
          paste(ticker, year(date), sep = '_') %in% ads$ticker_year) %>%
   mutate(year = year(date)) %>%
-  group_by(brand, year) %>%
+  group_by(brand) %>%
+  mutate(year_count = n()) %>%
+  group_by(brand, year, year_count) %>%
   summarise(friday_before = first(date),
             monday_after = last(date),
             friday_close = first(close),
             monday_close = last(close),
             .groups = 'drop') %>%
-  mutate(weekend_change = monday_close - friday_close)
+  mutate(weekend_change = monday_close - friday_close,
+         weekend_change_pct = round(((monday_close - friday_close)/friday_close), 4),
+         weekend_change_label = case_when(weekend_change_pct < 0 ~ 'Stock lost value',
+                                          weekend_change_pct > 0 ~ 'Stock gained value'))
 
 p <- stocks_weekend %>%
-  pivot_longer(c(friday_close, monday_close),
-               names_to = 'day',
-               values_to = 'close') %>%
-  mutate(day = case_when(grepl('friday', day) ~ 'Friday',
-                         grepl('monday', day) ~ 'Monday')) %>%
-  group_by(brand) %>%
-  ggplot(aes(x = year,
-             y = close,
-             fill = day)) +
-  geom_col(position = 'dodge') +
-  facet_wrap(~ brand,
-              scales = 'free_y', 
-             ncol = 2) +
+  # pivot_longer(c(friday_close, monday_close),
+  #              names_to = 'day',
+  #              values_to = 'close') %>%
+  # mutate(day = case_when(grepl('friday', day) ~ 'Friday',
+  #                        grepl('monday', day) ~ 'Monday')) %>%
+  ggplot(aes(x = factor(year),
+             y = weekend_change_pct,
+             fill = weekend_change_label)) +
+  geom_col(width = 0.6) +
+  facet_wrap(~fct_reorder(brand, 
+                          year_count, 
+                          .desc = T),
+             scales = 'free',
+             ncol = 3) +
   theme_classic() +
   labs(x = 'Year',
        y = 'Closing stock price (in USD per share)',
-       fill = 'Day of market close') +
-  scale_y_continuous(labels = label_dollar())
+       fill = '') +
+  scale_y_continuous(labels = label_percent()) +
+  scale_x_discrete(breaks = function(x) {  if (length(x) <= 4) x else x[seq(1, length(x), by = 2)]  }) +
+  scale_fill_manual(values = c('#00DD00', '#DD0000')) +
+  theme(axis.text.x = element_text(angle = 45, 
+                                   hjust = 1))
 
 subplot(ggplotly(p), titleX = T, titleY = T)
 
