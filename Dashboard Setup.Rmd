@@ -31,6 +31,7 @@ library(leaflet)
 library(leafpop)
 library(DT)
 library(flexdashboard)
+library(scales)
 knitr::opts_chunk$set(
   echo = FALSE,
   warning = FALSE,
@@ -47,7 +48,11 @@ The Superbowl is the most watched annual sports game in the United States, with 
 Superbowl ads have increased in their cost, viewers, and altered their tactics over the years to match culture in the US at the time. A 30 second ad that once cost $37,500 in 1967 now costs upwards of $8 million (Langone, 2012)! With that large of an investment, it is important that companies know how typical advertising tactics have performed in the past to maximize future consumer engagement. This project will assess the success of Superbowl commercials between 2000 and 2026 through analyzing their impact on the stock market utilizing a dataset provided by FiveThirtyEight. In addition, we track changes in tactics used in some of the most popular commercials through history, providing insight into cultural changes in the US.
 
 # Stock Market {.tabset}
-### Stock market
+
+Column {.tabset}
+-------------------------------------
+
+### Change in selected stock prices from 2000-2026 (NYSE)
 
 ```{r}
 ads <- read_csv('data/youtube.csv')
@@ -59,18 +64,45 @@ ads <- ads %>%
   left_join(dates) %>%
   left_join(brands) %>%
   filter(!is.na(ticker)) %>%
-  mutate(date = ymd(paste0(year, month, day)))
+  mutate(date = ymd(paste0(year, month, day)),
+         friday_before = date - ddays(2),
+         monday_after = date + ddays(1),
+         ticker_year = paste(ticker, year, sep = '_'))
 
-test <- stocks %>%
-  filter()
+brands <- brands %>%
+  filter(!is.na(ticker)) %>%
+  group_by(ticker) %>%
+  summarise(brand = str_flatten_comma(brand, last = ' & ')) %>%
+  select(brand, ticker) %>%
+  arrange(brand)
+
+stocks <- stocks %>%
+  rename(ticker = symbol) %>%
+  left_join(brands)
+
+stocks_weekend <- stocks %>%
+  filter(date %in% ads$friday_before | date %in% ads$monday_after,
+         paste(ticker, year(date), sep = '_') %in% ads$ticker_year)
   
+p <- stocks %>% 
+  ggplot(aes(x = date,
+             y = close,
+             color = brand)) +
+  geom_line() +
+  theme_classic() +
+  scale_y_continuous(labels = label_dollar()) +
+  xlab('Date of market close') +
+  ylab('Closing stock price (in USD per share)') +
+  labs(color = 'Brands/Subsidiaries')
+
+subplot(ggplotly(p), titleX = T, titleY = T)
   
 ```
+
 
 # Map {.tabset}
 
 ### Map
-
 
 ```{r, eval=FALSE}
 ##Read in Data
@@ -131,12 +163,13 @@ leaflet(superbowls) |>
 
 
 
-
-
 # Trends In Ads Over Time {.tabset} 
 
+<<<<<<< HEAD
 ## Function theme plots 
 
+=======
+>>>>>>> 1fe742339fd1f2cbc6a8fa3fe00e727410c14d76
 ```{r Functions for plots, warning=FALSE}
   ### Reading in data
 youtube <- read_csv("data/youtube.csv")
