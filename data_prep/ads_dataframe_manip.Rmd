@@ -18,7 +18,7 @@ Assigning brands into product groupings
 library(tidyverse)
 library(readxl)
 
-ads.raw <- read_xlsx('data/superbowl_ads_new.xlsx')
+ads.raw <- read_xlsx('../data/superbowl_ads_new.xlsx')
 
 ads <- ads.raw %>%  
   rename(official_source = `Found by hand`,
@@ -31,7 +31,7 @@ ads <- ads.raw %>%
                              brand %in% c('Kia', 'Hyundai', 'Toyota') ~ 'Car',
                              .default = 'Other'))
 
-write_csv(ads, 'data/superbowl_ads_no_lengths.csv')
+write_csv(ads, '../data/superbowl_ads_no_lengths.csv')
 
 ```
 
@@ -39,8 +39,6 @@ write_csv(ads, 'data/superbowl_ads_no_lengths.csv')
 Finding lengths of ads using Google/Youtube API
 
 ```{r}
-library(tuber)
-library(rvest)
 library(httr)
 
 # Youtube IDs follow the 'v=' portion of the video URL
@@ -163,10 +161,7 @@ all_youtube <- ads %>%
   left_join(combo_vid) %>% 
   mutate(across(view_count:comment_count, as.integer)) 
 
-write_csv(all_youtube, 'data/youtube.csv')
-
-# all_youtube %>% 
-#   glimpse()
+#write_csv(all_youtube, '../data/youtube.csv')
 
 
 
@@ -177,14 +172,14 @@ write_csv(all_youtube, 'data/youtube.csv')
 
 ```{r}
 
-ads <- read_xlsx('data/youtube_automatic_worked.xlsx') %>%
-  bind_rows(read_xlsx('data/youtube_charlie.xlsx'),
-            read_xlsx('data/youtube_levi.xlsx'),
-            read_xlsx('data/youtube_nora.xlsx')) %>%
+ads <- read_xlsx('../data/youtube_automatic_worked.xlsx') %>%
+  bind_rows(read_xlsx('../data/youtube_charlie.xlsx'),
+            read_xlsx('../data/youtube_levi.xlsx'),
+            read_xlsx('../data/youtube_nora.xlsx')) %>%
   filter(!is.na(funny))
 
 # write_csv(ads,
-#           'data/youtube.csv')
+#           '../data/youtube.csv')
 
 ```
 
