@@ -165,17 +165,9 @@ leaflet(superbowls) |>
 # Trends In Ads Over Time {.tabset} 
 
 
-<<<<<<< HEAD
-## Function theme plots 
-
-=======
-
-
 
 ## Function theme plots 
 
-
->>>>>>> f25906bdc19c668830c4ed1ad0e8b6cc185ed792
 ```{r Functions for plots, warning=FALSE}
   ### Reading in data
 youtube <- read_csv("data/youtube.csv")
@@ -449,6 +441,10 @@ The original Super Bowl advertisement dataset and code for retrieving YouTube vi
 **Mapping Super Bowl Advertisements by Category**
 
 The locations of Super Bowl stadiums were added to an interactive leaflet map using longitude and latitude coordinates. Advertisement data were summarized by year to determine the number of ads featuring each of the seven advertisement categories and joined with the stadium location data. Individual bar plots per year were created for each Super Bowl using ggplot2 and the map() function from purrr. These plots were embedded into interactive map popups using popupGraph() from the leafpop package, allowing users to explore advertisement characteristics by clicking on stadium markers. Marker clustering was used to accommodate overlapping locations where multiple Super Bowls were hosted at the same stadium.
+
+**Trends in Ads and Advertisement Tactics Over Time**
+
+The abundance, duration, and changes in advertisement tactics (use of animals, sex, patriotism, humor, quick product placement, danger, and celebrities) was plotted over time by both overall trends and broken out by product type. Overall trends for duration and each tactic plotted using geom_smooth() within the ggplot to plot a trendline, in addition to geom_jitter() which displays raw data points behind the trendline without overlapping points. To plot overall abundance of ads a boxplot of number of ads over year was utilized with the percentage of each product making up total ads indicated by the color within the bars. Individual trends for each product was achieved using a facet_wrap() within the ggplot with the order corresponding to the first year of appearance for each plot. To efficiently and constantly plot all tactics a function was built for the overall and product trends which prepped and plotted the data of the chosen tactic. 
 
 
 Column 
