@@ -54,7 +54,7 @@ test <- stocks %>%
 
 ### Map
 
-```{r}
+```{r, eval=FALSE}
 ##Read in Data
 superbowls <- read_excel("super_bowl_coordinates_2000_2026.xlsx")
 ads <- read.csv("data/youtube.csv")
