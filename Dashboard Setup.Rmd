@@ -444,7 +444,7 @@ The locations of Super Bowl stadiums were added to an interactive leaflet map us
 
 **Trends in Ads and Advertisement Tactics Over Time**
 
-The abundance, duration, and changes in advertisement tactics (use of animals, sex, patriotism, humor, quick product placement, danger, and celebrities) was plotted over time by both overall trends and broken out by product type. Overall trends for duration and each tactic plotted using geom_smooth() within the ggplot to plot a trendline, in addition to geom_jitter() which displays raw data points behind the trendline without overlapping points. To plot overall abundance of ads a boxplot of number of ads over year was utilized with the percentage of each product making up total ads indicated by the color within the bars. Individual trends for each product was achieved using a facet_wrap() within the ggplot with the order corresponding to the first year of appearance for each plot. To efficiently and constantly plot all tactics a function was built for the overall and product trends which prepped and plotted the data of the chosen tactic. 
+The abundance, duration, and changes in advertisement tactics (use of animals, sex, patriotism, humor, quick product placement, danger, and celebrities) was plotted over time by both overall trends and broken out by product type using the ggplot2 package. Overall trends for duration and each tactic plotted using geom_smooth() within the ggplot to plot a trendline, in addition to geom_jitter() which displays raw data points behind the trendline without overlapping points. To plot overall abundance of ads a boxplot of number of ads over year was utilized with the percentage of each product making up total ads indicated by the color within the bars. Individual trends for each product was achieved using a facet_wrap() within the ggplot with the order corresponding to the first year of appearance for each plot. To efficiently and constantly plot all tactics a function was built for the overall and product trends which prepped and plotted the data of the chosen tactic. All plots are interactive, a function of ggplotly() from the package plotly. 
 
 
 Column 
@@ -452,11 +452,18 @@ Column
 
 ### Sources 
 
+ Aden-Buie G, Sievert C, Iannone R, Allaire J, Borges B
+  (2026). _flexdashboard: R Markdown Format for Flexible
+  Dashboards_. doi:10.32614/CRAN.package.flexdashboard
+  
 Appelhans, T., & Detsch, F. (2021). leafpop: Include tables, images and graphs in Leaflet pop-ups (Version 0.1.0) [R package]. https://doi.org/10.32614/CRAN.package.leafpop
 
 Associated Press. (2026, February 20). Nielsen revises super bowl LX final rating to 125.6 million viewers. NFL. https://www.nfl.com/news/nielsen-revises-super-bowl-final-rating-to-125-million-viewers
 
 Cheng, J., Schloerke, B., Karambelkar, B., Xie, Y., & Aden-Buie, G. (2025). leaflet: Create interactive web maps with the JavaScript 'Leaflet' library (Version 2.2.3) [R package]. https://doi.org/10.32614/CRAN.package.leaflet
+
+C. Sievert. Interactive Web-Based Data Visualization with R,
+  plotly, and shiny. Chapman and Hall/CRC Florida, 2020.
 
 FiveThirtyEight. (2022, December 3). Super bowl ADS. GitHub.\
 https://github.com/fivethirtyeight/superbowl-ads
