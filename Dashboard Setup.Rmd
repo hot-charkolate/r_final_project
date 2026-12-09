@@ -153,7 +153,7 @@ subplot(ggplotly(p), titleX = T, titleY = T)
 
 ### Map
 
-```{r, eval=FALSE}
+```{r}
 ##Read in Data
 superbowls <- read_excel("data/super_bowl_coordinates_2000_2026.xlsx")
 ads <- read.csv("data/youtube.csv")
