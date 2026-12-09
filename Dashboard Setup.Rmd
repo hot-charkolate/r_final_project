@@ -489,18 +489,15 @@ Column
 
 ### Sources 
 
-<<<<<<< HEAD
  Aden-Buie G, Sievert C, Iannone R, Allaire J, Borges B
   (2026). _flexdashboard: R Markdown Format for Flexible
   Dashboards_. doi:10.32614/CRAN.package.flexdashboard
-  
-Appelhans, T., & Detsch, F. (2021). leafpop: Include tables, images and graphs in Leaflet pop-ups (Version 0.1.0) [R package]. https://doi.org/10.32614/CRAN.package.leafpop
-=======
+
 Appelhans T, Detsch F (2021). _leafpop: Include Tables, Images and
 Graphs in Leaflet Pop-Ups_. doi:10.32614/CRAN.package.leafpop
 <https://doi.org/10.32614/CRAN.package.leafpop>, R package version
 0.1.0, <https://CRAN.R-project.org/package=leafpop>.
->>>>>>> 37a25fad47b801a889573fb116290322351b7f32
+
 
 Associated Press. (2026, February 20). Nielsen revises super bowl LX final rating to 125.6 million viewers. NFL. https://www.nfl.com/news/nielsen-revises-super-bowl-final-rating-to-125-million-viewers
 
