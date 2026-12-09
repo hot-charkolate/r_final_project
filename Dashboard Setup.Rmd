@@ -526,6 +526,9 @@ Library_. doi:10.32614/CRAN.package.leaflet
 
 C. Sievert. Interactive Web-Based Data Visualization with R,
   plotly, and shiny. Chapman and Hall/CRC Florida, 2020.
+  
+Dancho M, Vaughan D (2026). _tidyquant: Tidy Quantitative Financial Analysis_. R package version 1.0.12,
+  <https://CRAN.R-project.org/package=tidyquant>.
 
 FiveThirtyEight. (2022, December 3). Super bowl ADS. GitHub.\
 https://github.com/fivethirtyeight/superbowl-ads
