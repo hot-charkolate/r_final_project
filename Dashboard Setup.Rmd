@@ -79,10 +79,6 @@ brands <- brands %>%
 stocks <- stocks %>%
   rename(ticker = symbol) %>%
   left_join(brands)
-
-stocks_weekend <- stocks %>%
-  filter(date %in% ads$friday_before | date %in% ads$monday_after,
-         paste(ticker, year(date), sep = '_') %in% ads$ticker_year)
   
 p <- stocks %>% 
   ggplot(aes(x = date,
@@ -97,6 +93,47 @@ p <- stocks %>%
 
 subplot(ggplotly(p), titleX = T, titleY = T)
   
+```
+
+
+### Change in selected stock prices over Super Bowl weekend (NYSE)
+
+```{r, fig.height = 10}
+
+stocks_weekend <- stocks %>%
+  filter(date %in% ads$friday_before | date %in% ads$monday_after,
+         paste(ticker, year(date), sep = '_') %in% ads$ticker_year) %>%
+  mutate(year = year(date)) %>%
+  group_by(brand, year) %>%
+  summarise(friday_before = first(date),
+            monday_after = last(date),
+            friday_close = first(close),
+            monday_close = last(close),
+            .groups = 'drop') %>%
+  mutate(weekend_change = monday_close - friday_close)
+
+p <- stocks_weekend %>%
+  pivot_longer(c(friday_close, monday_close),
+               names_to = 'day',
+               values_to = 'close') %>%
+  mutate(day = case_when(grepl('friday', day) ~ 'Friday',
+                         grepl('monday', day) ~ 'Monday')) %>%
+  group_by(brand) %>%
+  ggplot(aes(x = year,
+             y = close,
+             fill = day)) +
+  geom_col(position = 'dodge') +
+  facet_wrap(~ brand,
+              scales = 'free_y', 
+             ncol = 2) +
+  theme_classic() +
+  labs(x = 'Year',
+       y = 'Closing stock price (in USD per share)',
+       fill = 'Day of market close') +
+  scale_y_continuous(labels = label_dollar())
+
+subplot(ggplotly(p), titleX = T, titleY = T)
+
 ```
 
 
